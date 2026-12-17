@@ -1,4 +1,5 @@
-import os, asyncio
+import os, asyncio, secrets
+from fastapi.exceptions import RequestValidationError
 from contextlib import asynccontextmanager
 from typing import Literal
 from fastapi import FastAPI, HTTPException
@@ -12,7 +13,7 @@ engine = Engine(
     os.getenv("DATABASE_URL", "sqlite:///pilot.db"),
     Provider(os.getenv("PILOT_PROMPT", "offline")),
 )
-demo = os.getenv("DEMO", "1") == "1"
+demo = os.getenv("DEMO", "0") == "1"
 
 
 @asynccontextmanager
@@ -31,6 +32,23 @@ async def lifespan(app):
 
 
 app = FastAPI(title="LeadPilot AI", lifespan=lifespan)
+
+
+@app.middleware("http")
+async def authorize(request, call_next):
+    token = os.getenv("PILOT_API_TOKEN", "")
+    if len(token.strip()) < 32:
+        return JSONResponse({"detail": "Service not configured"}, 503)
+    if not secrets.compare_digest(request.headers.get("authorization", "").encode(), ("Bearer " + token).encode()):
+        if request.url.path == "/health":
+            return JSONResponse({"ok": True})
+        return JSONResponse({"detail": "Authentication required"}, 401)
+    return await call_next(request)
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_input(request, exc):
+    return JSONResponse({"detail": "Invalid request fields"}, 422)
 
 
 @app.exception_handler(KeyError)

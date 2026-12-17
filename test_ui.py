@@ -7,12 +7,16 @@ from workflow import Engine
 def test_dashboard(monkeypatch):
     e = Engine()
     monkeypatch.setattr(api, "engine", e)
+    monkeypatch.setenv("PILOT_API_TOKEN", "x" * 32)
+    monkeypatch.setenv("PILOT_LOCAL_DEMO", "1")
+    monkeypatch.setenv("DEMO", "1")
+    monkeypatch.setattr(api, "demo", True)
     with TestClient(api.app) as c:
         monkeypatch.setattr(
             httpx,
             "request",
             lambda method, url, **kw: c.request(
-                method, "/" + url.split("/", 3)[3], json=kw["json"]
+                method, "/" + url.split("/", 3)[3], json=kw["json"], headers=kw["headers"]
             ),
         )
         ui = AppTest.from_file("dashboard.py", default_timeout=30).run()

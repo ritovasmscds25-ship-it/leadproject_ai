@@ -1,0 +1,30 @@
+services:
+  api:
+    build: .
+    environment:
+      PILOT_API_TOKEN: ${PILOT_API_TOKEN:?Set a random API token}
+      DATABASE_URL: sqlite:////data/pilot.db
+      DEMO: "0"
+      PILOT_PROMPT: offline
+    volumes:
+      - pilot:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  dashboard:
+    build: .
+    depends_on:
+      api:
+        condition: service_healthy
+    command: ["python", "-m", "streamlit", "run", "dashboard.py", "--server.address=0.0.0.0"]
+    environment:
+      PILOT_API_TOKEN: ${PILOT_API_TOKEN:?Set a random API token}
+      PILOT_STAFF_PASSWORD: ${PILOT_STAFF_PASSWORD:?Set a separate staff password}
+      PILOT_URL: http://api:8000
+      STREAMLIT_CLIENT_SHOW_ERROR_DETAILS: "none"
+    ports:
+      - "127.0.0.1:8501:8501"
+volumes:
+  pilot:

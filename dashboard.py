@@ -1,4 +1,4 @@
-import json, statistics, os
+import json, statistics, os, secrets, time
 from uuid import uuid4
 from datetime import datetime, timedelta
 from urllib.parse import urlencode
@@ -10,6 +10,28 @@ import plotly.express as px
 import pandas as pd
 
 st.set_page_config(page_title="LeadPilot AI", layout="wide")
+token = os.getenv("PILOT_API_TOKEN", "")
+password = os.getenv("PILOT_STAFF_PASSWORD", "")
+local_demo = os.getenv("PILOT_LOCAL_DEMO") == "1" and os.getenv("DEMO") == "1"
+if len(token.strip()) < 32 or (not local_demo and (len(password.strip()) < 16 or password == token)):
+    st.error("Staff access has not been configured.")
+    st.stop()
+if not local_demo:
+    if time.monotonic() >= st.session_state.get("expires", 0):
+        if "expires" in st.session_state:
+            st.session_state.clear()
+        with st.form("login", clear_on_submit=True):
+            supplied = st.text_input("Staff password", type="password")
+            if st.form_submit_button("Sign in"):
+                if secrets.compare_digest(supplied.encode(), password.encode()):
+                    st.session_state.expires = time.monotonic() + 1800
+                    st.rerun()
+                st.error("Sign-in failed.")
+        st.stop()
+    if st.sidebar.button("Sign out"):
+        st.session_state.clear()
+        st.rerun()
+
 st.markdown(
     """<style>
 [data-testid=stSidebar]{background:#102e44}
@@ -26,6 +48,8 @@ def api(path, p=None):
         r = httpx.request(
             "POST" if p is not None else "GET",
             os.getenv("PILOT_URL", "http://127.0.0.1:8000") + path,
+            headers={"Authorization": "Bearer " + token},
+            trust_env=False,
             json=p,
             timeout=195,
         )

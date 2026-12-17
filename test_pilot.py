@@ -21,7 +21,8 @@ def reply(e, lid, s, i="r"):
 def test_api(monkeypatch):
     e = Engine()
     monkeypatch.setattr(api, "engine", e)
-    with TestClient(api.app) as client:
+    monkeypatch.setenv("PILOT_API_TOKEN", "x" * 32)
+    with TestClient(api.app, headers={"Authorization": "Bearer " + "x" * 32}) as client:
         for source in ("instagram", "website"):
             assert client.post("/webhooks/" + source, json={}).status_code == 422
         p = dict(submission_id="abc", requirement="website", email="a@example.com")

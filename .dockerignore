@@ -1,0 +1,17 @@
+**
+!requirements.txt
+!examples/
+!examples/input.json
+!api.py
+!dashboard.py
+!india_time.py
+!qualification.py
+!workflow.py
+!prompts/
+!prompts/*.txt
+!.streamlit/
+!.streamlit/config.toml
+!results/
+!results/results.json
+!local/
+!local/results.json

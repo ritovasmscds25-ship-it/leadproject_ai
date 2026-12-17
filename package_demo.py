@@ -9,6 +9,7 @@ import tempfile
 import zipfile
 
 patterns = """README.md .gitignore .env.example .streamlit/config.toml
+Dockerfile .dockerignore compose.yaml test_release.py
 001_postgres.sql requirements.txt api.py dashboard.py demo.py india_time.py
 workflow.py qualification.py test_pilot.py test_extra.py test_ui.py evaluate.py
 dataset.py cases.jsonl export_schema.py package_demo.py docs/*.md prompts/*.txt
@@ -28,13 +29,14 @@ def main():
                 path.read_text(encoding="utf-8-sig"),
             ), path
             files.append(path)
-    artifact = Path("LeadPilot-Qwen.zip")
+    artifact = Path("LeadPilot-Qwen.pending.zip")
     with zipfile.ZipFile(artifact, "w", zipfile.ZIP_DEFLATED) as z:
         for f in files:
             z.write(f)
     print(len(files), "allowlisted files")
     with tempfile.TemporaryDirectory() as tmp:
         with zipfile.ZipFile(artifact) as z:
+            assert z.testzip() is None
             z.extractall(tmp)
 
         def run(*args):
@@ -50,6 +52,7 @@ def main():
             return {x["id"]: x["actual"] for x in rows}
 
         assert decisions(tmp) == decisions(".")
+    artifact.replace("LeadPilot-Qwen.zip")
     print("Packaged decisions match saved results.")
 
 
