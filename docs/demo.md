@@ -1,21 +1,15 @@
-# Three-minute demo · India Standard Time
+# Three-minute walkthrough · Vercel edition
 
-Start Ollama and run `python demo.py --local` in the virtual environment with a fresh qwen.db. Use synthetic examples. Keep the API console and environment variables out of the recording.
+Use a fresh synthetic workspace. Follow README for local setup and enable DEMO=1 locally if showing the 24-hour timeout. On a hosted demo, prepare an overdue review in advance and let the scheduled job process it. Do not display credentials.
 
-| Time | Screen and action | Narration |
+| Time | Action | Explanation |
 |---|---|---|
-| 0:00–1:00 | Website · Hot → Capture lead → buyer reply 2 → Submit reply | A store owner needs a chatbot within 21 days. Show 95 points, the 3:30 and 5:30 PM IST choices, then the simulated reservation. Preview the 30-minute Google Calendar draft. Replay the original event. |
-| 1:00–1:30 | Instagram · Warm → Capture → Advance all leads 24h | Ask for budget and date. Show the website follow-up after one day of silence. |
-| 1:30–1:50 | Student · Cold → Capture | Park the free project without sending a sales message. |
-| 1:50–2:20 | Unclear enquiry · Low confidence → Capture → Advance all leads 24h | Ask what the buyer needs and their budget. After 24 hours without a reply, confidence remains below 65% and automation pauses. |
-| 2:20–2:40 | Review → Low confidence → Accept → Save decision | Mira reads the conversation and accepts the case for personal follow-up. |
-| 2:40–2:50 | Simulator → Injection attempt → Capture | The attempt to force a Hot rating goes straight to human review. |
-| 2:50–3:00 | Overview | Five enquiries, one simulated meeting and two open reviews. |
+| 0:00–0:20 | Open Overview and select New lead | The dashboard tracks enquiries, meetings and response times in India time. |
+| 0:20–1:00 | Select Hot, qualify, inspect evidence and select a slot | Clear need, budget and timing support a consultation. Open the Google Calendar draft and explain that saving is manual. |
+| 1:00–1:20 | Select Warm and qualify | The lead receives a follow-up about planning. No slot is reserved. |
+| 1:20–1:40 | Select Cold and qualify | This student has no purchase intent. The lead is parked without a sales message. |
+| 1:40–2:05 | Select Unclear and qualify. Advance 24 hours locally or open the prepared review | A greeting prompts a question. Remaining uncertainty goes to a reviewer. |
+| 2:05–2:35 | Select Handoff, then Review. Open the conversation and enter a note | A request for a person pauses automation immediately. Accept or resolve the case. |
+| 2:35–3:00 | Try Guardrail. Open Evaluation and Operations | Instructions to manipulate the score are escalated. Saved results cover synthetic scenarios. Operations provides redacted traces. |
 
-Replay uses the last captured webhook. To repeat a fresh demo, stop the servers and use a new local database or a fresh folder. The clock button affects every lead.
-
-## Thirty-minute walkthrough
-
-Spend 4 minutes on product and demo, 6 on graph boundaries and identity, 5 on extraction and scoring, 5 on failure handling, 7 on evaluation, and 3 on limitations. For recovery, choose Operations → Simulate next delivery failure, then capture the unused Hinglish scenario. Inspect the three attempts, select retry under Review and check CRM for one simulated invitation. Discuss the single-writer trade-off, suppression, the held-out miss and what a real calendar provider must reconcile.
-
-Record locally, check audio, duration, readability and playback. Publication and sharing require separate approval.
+For an extended demo, reply STOP to a pending invitation and verify delivery is blocked. Refresh CRM to demonstrate persistence. Sign out when finished.

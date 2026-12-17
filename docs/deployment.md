@@ -1,14 +1,37 @@
-# Private demonstration setup
+# Private Vercel deployment
 
-Use synthetic leads. Stop the local launcher before using port 8501. Keep the deployment on a trusted machine. The dashboard uses one shared password and checks a 30-minute session on each interaction. Sign out when done. All signed-in users have the same access.
+Deploy the **vercel-deployment** branch from the repository root. The main branch still contains the Streamlit version. Keep staging private and use synthetic contacts. This configuration does not create accounts, publish code or connect real messaging channels.
 
-1. Generate two independent random values with a password manager. Use at least 32 URL-safe characters for PILOT_API_TOKEN and at least 16 for PILOT_STAFF_PASSWORD. Never put either in browser code, source control or screenshots.
-2. For Compose, create a private .env beside compose.yaml with just these two variables, one NAME=value per line. Run `docker compose config --quiet`, then `docker compose up --build -d`. Keep the token on the server. The API stays internal. The dashboard binds to 127.0.0.1 on port 8501. A named volume stores SQLite. Use one API process.
-3. For manual startup, install dependencies as in README. Export the same API token to both terminals and the staff password only to Streamlit. Leave PILOT_LOCAL_DEMO unset, DEMO=0 and PILOT_PROMPT=offline. Start the two commands in README. Manual startup reads the shell environment directly.
-4. Visit http://127.0.0.1:8501 and verify that a wrong password blocks access. Sign in, submit a synthetic lead, test opt-out, check CRM and sign out. Verify the lead persists after restart. Use `docker compose down` to stop while preserving the volume.
+## 1. Prepare Supabase
 
-The API requires Authorization with a Bearer token for data, documentation and writes. Without a token only /health returns a minimal readiness flag. Missing server configuration returns 503. The webhook routes accept internal simulator data. Keep them private. For remote evaluation use a private tunnel or a restricted TLS gateway with rate limiting.
+1. Create a dedicated project in an available India region. In SQL Editor run [001_postgres.sql](../001_postgres.sql) using the project owner. It creates five tables, enables row-level security and revokes direct access from browser roles. Use an empty project to avoid name conflicts. The backend must connect as the table owner or a dedicated server role with appropriate policies.
+2. Disable public sign-ups. Create a confirmed staff user in Authentication. Copy the user's UUID, project URL and publishable key. The backend checks the UUID against an allowlist on login and on every authenticated request. All allowed users share one workspace and have the same privileges.
+3. Copy the transaction pooler connection string from Connect. Use the SQLAlchemy prefix `postgresql+psycopg://`, URL-encode the password and enable TLS with `sslmode=require`. Preserve the supplied host, username, database and pooler port. The engine disables prepared statements and local pooling for this connection. See [Supabase pooler guidance](https://supabase.com/kb/troubleshooting/disabling-prepared-statements-qL8lEL).
+4. Keep database credentials exclusively in the server environment. Never add a service-role key to the web application. For a restricted preview, use a separate Supabase project and separate staff accounts.
 
-## Remaining deployment checks
+## 2. Configure Vercel
 
-Docker image build, volume permissions, restart recovery on the target host and backup restoration require a Docker host. Configure individual staff identities, role checks, audit retention, monitoring, rate limits and a tested rollback before accepting customer data. Verify channel identity, webhook signatures and consent at a separate ingress. Integrate real delivery and calendar availability with reconciliation before enabling bookings. The Google Calendar link opens a draft only. No public service or live accounts are provisioned by this configuration.
+After the candidate publishes this branch, import the GitHub repo. Select the Next.js preset and repository root, set the production branch to vercel-deployment and use npm ci and npm run build. Ensure Vercel system environment variables are available. Set these variables in the correct deployment environment before building. Do not use NEXT_PUBLIC_ prefixes.
+
+| Variable | Value |
+|---|---|
+| DATABASE_URL | Supabase transaction pooler URL prepared above |
+| SUPABASE_URL | HTTPS project URL without /auth/v1 |
+| SUPABASE_PUBLISHABLE_KEY | Project publishable key |
+| PILOT_STAFF_IDS | Comma-separated approved Auth user UUIDs |
+| CRON_SECRET | Independent random secret of at least 32 characters |
+| PILOT_PROMPT | offline for the initial verification |
+| OPENAI_API_KEY, OPENAI_MODEL | Only for explicitly approved paid inference with v1 or v2 |
+
+Generate the scheduler secret privately with a password manager. Never configure the local demo password, API token or DEMO on Vercel. Restrict access through deployment protection and apply rate limits to /api/pilot. Ensure the scheduler can reach the protected deployment.
+
+[vercel.json](../vercel.json) requests the [Mumbai function region](https://vercel.com/docs/regions) and schedules a daily run at 04:00 UTC (09:30 IST). This setting controls the function location only. It makes no guarantee about data residency across providers. The function [api/pilot.py](../api/pilot.py) serves FastAPI. Request paths are supplied as the route query parameter. The scheduled GET without a route requires the CRON_SECRET bearer token. Jobs check for expired clarifications and pending delivery. A lead that crosses the 24-hour deadline just after a run can wait nearly another day. Increase frequency on a suitable plan if needed. Avoid overlapping long-running jobs.
+
+## 3. Verify before sharing
+
+- Confirm the build discovers the Python function and Next.js page. Check that /api/pilot?route=/workspace rejects an unsigned request. Test a denied account and the allowlisted account. The browser receives an HTTP-only secure session cookie for up to 30 minutes. Sign out on shared devices.
+- Use the [walkthrough](demo.md). Refresh after booking and redeploy to verify persistence. Submit two competing selections and confirm only one simulated reservation per slot. Verify that the browser cannot read the tables directly using the publishable key.
+- Check the scheduler run and verify overdue leads reach review only once. Validate a backup restore in a separate project and rehearse rollback before connecting real customers. Retain the prior working deployment until the checks pass.
+- For optional hosted AI, set PILOT_PROMPT=v1, a supported OpenAI model and its key, redeploy and verify the model in the sidebar. Check provider costs and response times. No paid calls were made during local verification.
+
+The API currently accepts authenticated simulator traffic only. Live Instagram, website ingestion and calendar writes require verified webhook ingress, ownership checks, provider reconciliation, consent controls, audit retention and monitoring. Google Calendar opens a draft for manual saving. A single database write lock, full-workspace reads and a daily job suit a small demo. Load-test before expanding access.
