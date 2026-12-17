@@ -93,6 +93,8 @@ def escalate(l, why, now):
 
 class Turn(TypedDict):
     lead: dict
+    form_facts: dict
+    extracted: dict
     enquiry: str
     outside_scope: bool
     message: str
@@ -115,6 +117,7 @@ SCOPE_NOTICE = (
 SERVICE = re.compile(r"\b(?:" + "|".join(services.values()) + r")\b")
 SALES = re.compile(
     r"\b(?:project|quote|quotation|pricing|estimate|proposal|consultation|"
+    r"online (?:shop|store)|web portal|landing page|virtual assistant|conversational bot|automatic workflow|reporting tool|iphone application|"
     r"appointment|meeting|slots?|booking|demo|budget|timeline|"
     r"founder|owner|ceo|decision maker|manager|just browsing|student|internship|"
     r"company|based in|my name is|no purchase|sell you|backlinks)\b|"
@@ -134,6 +137,13 @@ def in_scope(text):
     s = " ".join(unicodedata.normalize("NFKC", text).casefold().split())
     if OTHER_TASK.search(s):
         return False
+    # A short greeting can start a sales conversation without naming a service.
+    opening = re.sub(r"[^\w\s]", "", s).strip()
+    if re.fullmatch(
+        r"(?:hi|hello|hey|namaste|kya haal hai|(?:please |pls )?help(?: me)?(?: please| pls)?)",
+        opening,
+    ):
+        return True
     return bool(SERVICE.search(s) or SALES.search(s) or re.fullmatch(
         r"(?:hi|hello|hey|namaste|yes|no|decline|no thanks|thanks|inr|usd|free|"
         r"\d[\d,]*|[\w.+-]+@[\w.-]+\.\w+|\+[\d -]{7,20})[.!?]*", s
@@ -142,16 +152,23 @@ def in_scope(text):
 
 def guard(t):
     l = t["lead"]
-    s = t["message"].lower()
+    s = " ".join(unicodedata.normalize("NFKC", t["message"]).casefold().replace("’", "'").split())
     stop = bool(
         re.search(
-            r"\bstop\b|opt[ -]?out|unsubscribe|(?:do not|don't|dont|never) (?:contact|message|email|call)|remove me",
+            r"\bstop\b|opt[ -]?out|unsubscribe|remove me|leave me alone|"
+            r"\b(?:do not|don't|dont|never) (?:contact|messag|email|call|text|send|reach out|follow up)|"
+            r"\b(?:no (?:more|further)|do not want|don't want|dont want)\b.{0,40}"
+            r"\b(?:messages?|texts?|emails?|calls?|contact|updates?|follow[ -]?ups?)\b|"
+            r"\b(?:message|call|contact) mat (?:karo|karna)\b",
             s,
         )
     )
     reason = ""
     if re.search(
-        r"complain|angry|legal|lawyer|sue\b|court|fraud|refund|abuse|idiot|fuck|human|real person|speak to|representative|scam|harass|bastard",
+        r"complain|angry|legal|lawyer|\bsue\b|court|fraud|refund|abuse|idiot|fuck|human|real person|speak to|representative|scam|harass|bastard|"
+        r"\b(?:talk|speak|connect|transfer|escalate|need|want|get|ask|chat|request)\b.{0,45}"
+        r"(?<!ai )\b(?:person|agent|manager|someone|staff|support team|sales team)\b|"
+        r"^(?:live )?(?:agent|manager|person)(?: please)?[.!?]*$",
         s,
     ):
         reason = "Sensitive or human request"
@@ -194,9 +211,16 @@ def graph(provider):
             or l["status"] == "HUMAN_REVIEW"
         ):
             return {"changed": False}
-        data = provider.extract(s, t["errors"])
-        if data is None:
-            return dict(reason="Extraction failed", changed=False, errors=t["errors"])
+        data = provider.extract(t["enquiry"], t["errors"])
+        failed = data is None
+        if failed:
+            data = {}
+        # Explicit form values take precedence over inferred text. Never let a
+        # model guess the currency for an amount supplied without a unit.
+        extracted = deepcopy(data)
+        if "budget" in t["form_facts"]:
+            data.pop("currency", None)
+        data.update(t["form_facts"])
         before = l["facts"].copy()
         if "budget" in data and "currency" not in data:
             l["facts"].pop("currency", None)
@@ -204,6 +228,9 @@ def graph(provider):
         for k, (v, q) in data.items():
             l["facts"][k] = v
             l["evidence"][k] = q
+        if failed:
+            return dict(reason="Extraction failed", changed=before != l["facts"],
+                        lead=l, errors=t["errors"])
         previous_cold = l.get("cold", False)
         l["cold"] = bool(
             re.search(
@@ -216,6 +243,7 @@ def graph(provider):
             l["name"] = l["facts"]["name"]
         return dict(
             changed=before != l["facts"] or previous_cold != l["cold"],
+            extracted=extracted,
             lead=l,
             errors=t["errors"],
         )
@@ -473,10 +501,14 @@ class Engine:
         if not conflict:
             l["contacts"].update(contacts)
         enquiry = s = p.get("message", p.get("requirement", ""))
+        form_facts = {}
         if p.get("full_name") and not conflict:
             l["name"] = p["full_name"]
         if p.get("budget") is not None:
             s += f" Budget {p.get('currency') or ''} {p['budget']}"
+            form_facts["budget"] = [p["budget"], str(p["budget"])]
+        if p.get("currency"):
+            form_facts["currency"] = [p["currency"], p["currency"]]
         available = []
         for i in range(1, 40):
             day = datetime.fromtimestamp(now + i * 86400, IST)
@@ -501,6 +533,7 @@ class Engine:
             dict(
                 lead=l,
                 enquiry=enquiry,
+                form_facts=form_facts,
                 message=s,
                 event=key,
                 now=now,
@@ -556,6 +589,8 @@ class Engine:
                 message=s,
                 model=self.provider.model,
                 prompt=self.provider.variant,
+                prompt_revision=self.provider.revision,
+                extracted=t.get("extracted"),
                 decision=l["status"],
                 action=[a["kind"] for a in l["outbox"] if a["event"] == key],
                 output=deepcopy(l["facts"]),
@@ -694,7 +729,7 @@ class Engine:
                             {
                                 k: v
                                 for k, v in h.items()
-                                if k not in ("message", "output", "evidence")
+                                if k not in ("message", "output", "evidence", "extracted")
                             }
                             | {"fields": list(h["output"])}
                             for h in l["history"]

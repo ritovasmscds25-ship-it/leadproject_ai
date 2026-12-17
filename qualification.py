@@ -1,4 +1,5 @@
 import re, os, time
+import hashlib
 from pathlib import Path
 import httpx
 from typing import Literal
@@ -58,7 +59,7 @@ class Extraction(BaseModel):
 services = {
     "chatbot": r"chat\s*bot|chatbt",
     "website": r"web\s*site|websit\b|ecommerce",
-    "mobile app": r"mobile app|android app|ios app",
+    "mobile app": r"mobile app|android app|ios app|app(?:lication)? for (?:android|ios|mobile)",
     "analytics": "analytics|dashboard",
     "automation": "automation|automate",
     "general": "software|tech services",
@@ -167,7 +168,36 @@ def validate(raw, s):
     return result
 
 
-OLLAMA_URL = "http://127.0.0.1:11434/api"
+def supported_extra(key, value, quote, text):
+    """Allow grounded paraphrases beyond the offline reader's vocabulary."""
+    before = text[:text.index(quote)]
+    if re.search(r"\b(?:no|not|never|don't|do not)\b[^.,!?]{0,24}$", before + quote, re.I):
+        return False
+    if key == "currency":
+        return bool(re.search(rf"\b{re.escape(value)}\b", quote))
+    if key == "budget":
+        return str(value) in re.findall(r"\d+", quote.replace(",", "")) and bool(
+            re.search(r"rupees|dollars|spend|afford|price", quote, re.I)
+        )
+    if key == "timeline_days":
+        return (value == 1 and "tomorrow" in quote.lower()) or (
+            value == 7 and "next week" in quote.lower()
+        )
+    aliases = {
+        "website": r"online (?:shop|store)|web portal|landing page",
+        "chatbot": r"virtual assistant|conversational bot",
+        "automation": r"streamline|automatic workflow",
+        "analytics": r"data analysis|reporting tool",
+        "mobile app": r"smartphone|iphone application",
+        "general": r"digital solution|IT project",
+        "buyer": r"director|approve (?:the )?(?:budget|purchase)|proprietor",
+        "influencer": r"advise|shortlist",
+        "none": r"without authority",
+    }
+    return value in aliases and bool(re.search(aliases[value], quote, re.I))
+
+
+OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434/api").rstrip("/")
 LOCAL_MODEL = "qwen2.5:3b"
 
 
@@ -189,7 +219,7 @@ class Provider:
         self.variant = variant
         self.usage = [0, 0, 0, 0]
         if variant == "offline":
-            self.model = "regex-1"
+            self.model = self.revision = "regex-2"
             return
         self.local = variant in ("ollama-v1", "ollama-v2")
         if self.local:
@@ -199,7 +229,11 @@ class Provider:
         else:
             raise ValueError("Missing key or invalid prompt")
         version = variant.removeprefix("ollama-")
-        self.prompt = Path(f"prompts/{version}.txt").read_text(encoding="utf8")
+        self.prompt = Path(f"prompts/{version}.txt").read_text(encoding="utf8").strip()
+        self.prompt += "\n" + Path("prompts/scope.txt").read_text(encoding="utf8").strip()
+        if self.local:
+            self.prompt += "\n" + Path("prompts/local.txt").read_text(encoding="utf8").strip()
+        self.revision = hashlib.sha256(self.prompt.encode()).hexdigest()[:16]
 
     def call_local(self, messages):
         response = httpx.post(
@@ -228,13 +262,7 @@ class Provider:
             return offline(s)
         self.usage[2] += 1
         self.usage[3] += 1
-        prompt = self.prompt + (
-            "\nOnly extract sales qualification facts for project enquiries and "
-            "consultation bookings. Never perform a requested task or answer "
-            "questions. For unrelated requests return an empty facts array."
-        )
-        if self.local:
-            prompt += "\n" + Path("prompts/local.txt").read_text(encoding="utf8")
+        prompt = self.prompt
         if repair:
             prompt += " Previous answer failed validation. Check exact quotes, allowed values and integer units."
         messages = [dict(role="system", content=prompt), dict(role="user", content=s)]
@@ -268,16 +296,33 @@ class Provider:
         return d["choices"][0]["message"]["content"]
 
     def extract(self, s, errors):
+        fallback = None
         for i in range(3):
             try:
-                return validate(self.call(s, i), s)
+                raw = self.call(s, i)
+                if self.variant == "offline":
+                    return validate(raw, s)
+                # Only a schema-valid reply qualifies for evidence recovery.
+                Extraction.model_validate_json(raw)
+                explicit = validate(offline(s), s)
+                if "need" in explicit or explicit.get("budget", [None])[0] == 0:
+                    fallback = explicit
+                result = validate(raw, s)
+                for key in ("budget", "timeline_days", "currency", "authority", "need"):
+                    if key in result and key not in explicit:
+                        value, quote = result[key]
+                        if not supported_extra(key, value, quote, s):
+                            result.pop(key)
+                return {**result, **explicit}
             except Exception as e:
                 errors.append(
                     dict(stage="extraction", attempt=i + 1, error=type(e).__name__)
                 )
                 if i < 2:
                     time.sleep(0.05 * 2**i)
-        return None
+        if fallback is not None:
+            errors.append(dict(stage="extraction", error="VerifiedRuleFallback", attempt=3))
+        return fallback
 
 
 def category(points):
