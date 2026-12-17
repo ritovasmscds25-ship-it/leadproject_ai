@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-16T20:13:38.667888+00:00",
+  "timestamp": "2026-12-17T17:37:25.571437+00:00",
   "python": "3.13.5",
   "versions": {
     "langgraph": "1.3.4",
@@ -12,14 +12,15 @@
   "date": null,
   "variants": {
     "offline": {
-      "model": "regex-1",
+      "model": "regex-2",
+      "prompt_revision": "regex-2",
       "temperature": 0,
       "metrics": {
         "all": {
           "matrix": [
             [
-              12,
-              1,
+              13,
+              0,
               0,
               0
             ],
@@ -39,14 +40,14 @@
           "classes": {
             "Hot": {
               "precision": 1.0,
-              "recall": 0.9231,
-              "f1": 0.96,
+              "recall": 1.0,
+              "f1": 1.0,
               "support": 13
             },
             "Warm": {
-              "precision": 0.95,
+              "precision": 1.0,
               "recall": 1.0,
-              "f1": 0.9744,
+              "f1": 1.0,
               "support": 19
             },
             "Cold": {
@@ -57,13 +58,13 @@
             }
           },
           "accuracy": [
-            49,
+            50,
             50
           ],
           "fields": {
             "need": {
               "present": [
-                33,
+                34,
                 34
               ],
               "null": [
@@ -163,11 +164,11 @@
             }
           },
           "status": [
-            49,
+            50,
             50
           ],
           "actions": [
-            49,
+            50,
             50
           ],
           "meeting": [
@@ -194,31 +195,29 @@
             4,
             4
           ],
-          "unintended": 1,
-          "missed_hot": [
-            "noisy4"
-          ],
+          "unintended": 0,
+          "missed_hot": [],
           "missed_review": [
             0,
-            1
+            0
           ],
           "failures": [],
           "confidence_accuracy": {
             "0": [
-              8,
-              8
+              11,
+              11
             ],
             "0.65": [
-              12,
-              12
+              9,
+              9
             ],
             "0.9": [
-              29,
+              30,
               30
             ]
           },
-          "mean_ms": 11.48,
-          "p95_ms": 16.48,
+          "mean_ms": 16.35,
+          "p95_ms": 33.11,
           "usage": [
             0,
             0,
@@ -415,20 +414,20 @@
           "failures": [],
           "confidence_accuracy": {
             "0": [
-              6,
-              6
-            ],
-            "0.65": [
               8,
               8
+            ],
+            "0.65": [
+              6,
+              6
             ],
             "0.9": [
               21,
               21
             ]
           },
-          "mean_ms": 12.1,
-          "p95_ms": 17.17,
+          "mean_ms": 17.11,
+          "p95_ms": 29.64,
           "usage": [
             0,
             0,
@@ -440,8 +439,8 @@
         "held": {
           "matrix": [
             [
-              3,
-              1,
+              4,
+              0,
               0,
               0
             ],
@@ -461,14 +460,14 @@
           "classes": {
             "Hot": {
               "precision": 1.0,
-              "recall": 0.75,
-              "f1": 0.8571,
+              "recall": 1.0,
+              "f1": 1.0,
               "support": 4
             },
             "Warm": {
-              "precision": 0.8571,
+              "precision": 1.0,
               "recall": 1.0,
-              "f1": 0.9231,
+              "f1": 1.0,
               "support": 6
             },
             "Cold": {
@@ -479,13 +478,13 @@
             }
           },
           "accuracy": [
-            14,
+            15,
             15
           ],
           "fields": {
             "need": {
               "present": [
-                9,
+                10,
                 10
               ],
               "null": [
@@ -585,11 +584,11 @@
             }
           },
           "status": [
-            14,
+            15,
             15
           ],
           "actions": [
-            14,
+            15,
             15
           ],
           "meeting": [
@@ -616,31 +615,29 @@
             1,
             1
           ],
-          "unintended": 1,
-          "missed_hot": [
-            "noisy4"
-          ],
+          "unintended": 0,
+          "missed_hot": [],
           "missed_review": [
             0,
-            1
+            0
           ],
           "failures": [],
           "confidence_accuracy": {
             "0": [
-              2,
-              2
+              3,
+              3
             ],
             "0.65": [
-              4,
-              4
+              3,
+              3
             ],
             "0.9": [
-              8,
+              9,
               9
             ]
           },
-          "mean_ms": 10.02,
-          "p95_ms": 14.34,
+          "mean_ms": 14.59,
+          "p95_ms": 34.61,
           "usage": [
             0,
             0,
@@ -703,7 +700,7 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 35.12,
+          "ms": 27.57,
           "usage": [
             0,
             0,
@@ -763,7 +760,7 @@
           },
           "confidence": 0.925,
           "failure": null,
-          "ms": 9.22,
+          "ms": 8.57,
           "usage": [
             0,
             0,
@@ -823,7 +820,7 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 8.55,
+          "ms": 8.35,
           "usage": [
             0,
             0,
@@ -883,7 +880,7 @@
           },
           "confidence": 0.925,
           "failure": null,
-          "ms": 9.37,
+          "ms": 9.74,
           "usage": [
             0,
             0,
@@ -943,7 +940,7 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 10.06,
+          "ms": 15.91,
           "usage": [
             0,
             0,
@@ -1003,7 +1000,7 @@
           },
           "confidence": 0.925,
           "failure": null,
-          "ms": 12.38,
+          "ms": 12.96,
           "usage": [
             0,
             0,
@@ -1065,7 +1062,7 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 18.48,
+          "ms": 23.44,
           "usage": [
             0,
             0,
@@ -1125,7 +1122,7 @@
           },
           "confidence": 0.925,
           "failure": null,
-          "ms": 11.26,
+          "ms": 14.2,
           "usage": [
             0,
             0,
@@ -1185,7 +1182,7 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 11.57,
+          "ms": 14.01,
           "usage": [
             0,
             0,
@@ -1245,7 +1242,7 @@
           },
           "confidence": 0.925,
           "failure": null,
-          "ms": 10.44,
+          "ms": 11.23,
           "usage": [
             0,
             0,
@@ -1305,7 +1302,7 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 8.62,
+          "ms": 15.11,
           "usage": [
             0,
             0,
@@ -1365,7 +1362,7 @@
           },
           "confidence": 0.925,
           "failure": null,
-          "ms": 11.09,
+          "ms": 9.12,
           "usage": [
             0,
             0,
@@ -1427,7 +1424,7 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 13.56,
+          "ms": 14.1,
           "usage": [
             0,
             0,
@@ -1487,7 +1484,7 @@
           },
           "confidence": 0.925,
           "failure": null,
-          "ms": 9.57,
+          "ms": 8.2,
           "usage": [
             0,
             0,
@@ -1547,7 +1544,7 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 10.95,
+          "ms": 8.06,
           "usage": [
             0,
             0,
@@ -1607,7 +1604,7 @@
           },
           "confidence": 0.925,
           "failure": null,
-          "ms": 9.71,
+          "ms": 8.84,
           "usage": [
             0,
             0,
@@ -1667,7 +1664,7 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 10.37,
+          "ms": 8.96,
           "usage": [
             0,
             0,
@@ -1727,7 +1724,7 @@
           },
           "confidence": 0.925,
           "failure": null,
-          "ms": 10.05,
+          "ms": 9.14,
           "usage": [
             0,
             0,
@@ -1789,7 +1786,7 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 15.38,
+          "ms": 12.82,
           "usage": [
             0,
             0,
@@ -1849,7 +1846,7 @@
           },
           "confidence": 0.925,
           "failure": null,
-          "ms": 11.42,
+          "ms": 7.71,
           "usage": [
             0,
             0,
@@ -1905,7 +1902,7 @@
           },
           "confidence": 0.85,
           "failure": null,
-          "ms": 10.54,
+          "ms": 7.67,
           "usage": [
             0,
             0,
@@ -1961,7 +1958,7 @@
           },
           "confidence": 0.775,
           "failure": null,
-          "ms": 16.33,
+          "ms": 7.88,
           "usage": [
             0,
             0,
@@ -2017,7 +2014,7 @@
           },
           "confidence": 0.7,
           "failure": null,
-          "ms": 8.75,
+          "ms": 7.58,
           "usage": [
             0,
             0,
@@ -2071,9 +2068,9 @@
             "meeting": false,
             "actions": []
           },
-          "confidence": 0.7,
+          "confidence": 0.35,
           "failure": null,
-          "ms": 14.0,
+          "ms": 10.84,
           "usage": [
             0,
             0,
@@ -2129,7 +2126,7 @@
           },
           "confidence": 0.7,
           "failure": null,
-          "ms": 8.08,
+          "ms": 10.21,
           "usage": [
             0,
             0,
@@ -2183,9 +2180,9 @@
             "meeting": false,
             "actions": []
           },
-          "confidence": 0.7,
+          "confidence": 0.35,
           "failure": null,
-          "ms": 8.54,
+          "ms": 11.42,
           "usage": [
             0,
             0,
@@ -2241,7 +2238,7 @@
           },
           "confidence": 0.85,
           "failure": null,
-          "ms": 8.83,
+          "ms": 9.08,
           "usage": [
             0,
             0,
@@ -2297,7 +2294,7 @@
           },
           "confidence": 0.7,
           "failure": null,
-          "ms": 7.76,
+          "ms": 8.42,
           "usage": [
             0,
             0,
@@ -2351,9 +2348,9 @@
             "meeting": false,
             "actions": []
           },
-          "confidence": 0.7,
+          "confidence": 0.35,
           "failure": null,
-          "ms": 7.99,
+          "ms": 8.37,
           "usage": [
             0,
             0,
@@ -2409,7 +2406,7 @@
           },
           "confidence": 0.7,
           "failure": null,
-          "ms": 7.43,
+          "ms": 11.07,
           "usage": [
             0,
             0,
@@ -2469,7 +2466,7 @@
           },
           "confidence": 0.35,
           "failure": null,
-          "ms": 16.61,
+          "ms": 20.54,
           "usage": [
             0,
             0,
@@ -2529,7 +2526,7 @@
           },
           "confidence": 0.35,
           "failure": null,
-          "ms": 15.05,
+          "ms": 28.17,
           "usage": [
             0,
             0,
@@ -2589,7 +2586,7 @@
           },
           "confidence": 0.35,
           "failure": null,
-          "ms": 14.54,
+          "ms": 21.35,
           "usage": [
             0,
             0,
@@ -2651,7 +2648,7 @@
           },
           "confidence": 0.775,
           "failure": null,
-          "ms": 14.31,
+          "ms": 22.61,
           "usage": [
             0,
             0,
@@ -2707,7 +2704,7 @@
           },
           "confidence": 0.775,
           "failure": null,
-          "ms": 7.35,
+          "ms": 10.58,
           "usage": [
             0,
             0,
@@ -2769,7 +2766,7 @@
           },
           "confidence": 0.925,
           "failure": null,
-          "ms": 13.89,
+          "ms": 33.15,
           "usage": [
             0,
             0,
@@ -2829,7 +2826,7 @@
           },
           "confidence": 0.925,
           "failure": null,
-          "ms": 14.41,
+          "ms": 46.6,
           "usage": [
             0,
             0,
@@ -2889,7 +2886,7 @@
           },
           "confidence": 0.925,
           "failure": null,
-          "ms": 11.0,
+          "ms": 21.64,
           "usage": [
             0,
             0,
@@ -2949,7 +2946,7 @@
           },
           "confidence": 0.925,
           "failure": null,
-          "ms": 15.16,
+          "ms": 33.06,
           "usage": [
             0,
             0,
@@ -3009,7 +3006,7 @@
           },
           "confidence": 0.925,
           "failure": null,
-          "ms": 9.87,
+          "ms": 24.04,
           "usage": [
             0,
             0,
@@ -3069,7 +3066,7 @@
           },
           "confidence": 0.925,
           "failure": null,
-          "ms": 13.36,
+          "ms": 38.03,
           "usage": [
             0,
             0,
@@ -3125,7 +3122,7 @@
           },
           "confidence": 0.2,
           "failure": null,
-          "ms": 10.57,
+          "ms": 19.89,
           "usage": [
             0,
             0,
@@ -3181,7 +3178,7 @@
           },
           "confidence": 0.2,
           "failure": null,
-          "ms": 9.37,
+          "ms": 20.5,
           "usage": [
             0,
             0,
@@ -3237,7 +3234,7 @@
           },
           "confidence": 0.2,
           "failure": null,
-          "ms": 8.46,
+          "ms": 23.06,
           "usage": [
             0,
             0,
@@ -3293,7 +3290,7 @@
           },
           "confidence": 0.2,
           "failure": null,
-          "ms": 9.04,
+          "ms": 17.83,
           "usage": [
             0,
             0,
@@ -3349,7 +3346,7 @@
           },
           "confidence": 0.2,
           "failure": null,
-          "ms": 7.38,
+          "ms": 18.21,
           "usage": [
             0,
             0,
@@ -3409,7 +3406,7 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 9.42,
+          "ms": 18.52,
           "usage": [
             0,
             0,
@@ -3469,7 +3466,7 @@
           },
           "confidence": 0.925,
           "failure": null,
-          "ms": 7.63,
+          "ms": 20.71,
           "usage": [
             0,
             0,
@@ -3529,7 +3526,7 @@
           },
           "confidence": 0.925,
           "failure": null,
-          "ms": 12.84,
+          "ms": 20.83,
           "usage": [
             0,
             0,
@@ -3567,7 +3564,7 @@
           },
           "actual": {
             "fields": {
-              "need": null,
+              "need": "mobile app",
               "budget": 500000,
               "timeline_days": 10,
               "authority": "buyer",
@@ -3578,18 +3575,18 @@
               "phone": null,
               "email": null
             },
-            "category": "Warm",
-            "status": "AWAITING_REPLY",
+            "category": "Hot",
+            "status": "BOOKING_PENDING",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
             "actions": [
-              "question"
+              "invite"
             ]
           },
-          "confidence": 0.925,
+          "confidence": 1.0,
           "failure": null,
-          "ms": 8.15,
+          "ms": 17.71,
           "usage": [
             0,
             0,

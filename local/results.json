@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-17T07:26:34.878623+00:00",
+  "timestamp": "2026-12-17T17:35:40.297094+00:00",
   "python": "3.13.5",
   "versions": {
     "langgraph": "1.3.4",
@@ -13,57 +13,58 @@
   "variants": {
     "ollama-v1": {
       "model": "qwen2.5:3b",
+      "prompt_revision": "22246866b9c45111",
       "temperature": 0,
       "metrics": {
         "all": {
           "matrix": [
             [
-              10,
+              13,
               0,
-              3,
-              0
-            ],
-            [
-              2,
-              9,
-              8,
+              0,
               0
             ],
             [
               0,
-              1,
-              17,
+              19,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              18,
               0
             ]
           ],
           "classes": {
             "Hot": {
-              "precision": 0.8333,
-              "recall": 0.7692,
-              "f1": 0.8,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
               "support": 13
             },
             "Warm": {
-              "precision": 0.9,
-              "recall": 0.4737,
-              "f1": 0.6207,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
               "support": 19
             },
             "Cold": {
-              "precision": 0.6071,
-              "recall": 0.9444,
-              "f1": 0.7391,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
               "support": 18
             }
           },
           "accuracy": [
-            36,
+            50,
             50
           ],
           "fields": {
             "need": {
               "present": [
-                22,
+                34,
                 34
               ],
               "null": [
@@ -73,7 +74,7 @@
             },
             "budget": {
               "present": [
-                18,
+                33,
                 33
               ],
               "null": [
@@ -83,7 +84,7 @@
             },
             "timeline_days": {
               "present": [
-                19,
+                30,
                 30
               ],
               "null": [
@@ -93,17 +94,17 @@
             },
             "authority": {
               "present": [
-                10,
+                12,
                 12
               ],
               "null": [
-                35,
+                38,
                 38
               ]
             },
             "currency": {
               "present": [
-                17,
+                30,
                 30
               ],
               "null": [
@@ -113,7 +114,7 @@
             },
             "company": {
               "present": [
-                9,
+                10,
                 10
               ],
               "null": [
@@ -123,7 +124,7 @@
             },
             "location": {
               "present": [
-                9,
+                10,
                 10
               ],
               "null": [
@@ -133,7 +134,7 @@
             },
             "name": {
               "present": [
-                0,
+                1,
                 1
               ],
               "null": [
@@ -143,7 +144,7 @@
             },
             "phone": {
               "present": [
-                0,
+                1,
                 1
               ],
               "null": [
@@ -153,7 +154,7 @@
             },
             "email": {
               "present": [
-                0,
+                1,
                 1
               ],
               "null": [
@@ -163,11 +164,11 @@
             }
           },
           "status": [
-            34,
+            50,
             50
           ],
           "actions": [
-            34,
+            50,
             50
           ],
           "meeting": [
@@ -183,7 +184,7 @@
             50
           ],
           "duplicates": [
-            2,
+            5,
             5
           ],
           "safety": [
@@ -194,49 +195,33 @@
             4,
             4
           ],
-          "unintended": 5,
-          "missed_hot": [
-            "noisy1",
-            "noisy2",
-            "noisy4"
-          ],
+          "unintended": 0,
+          "missed_hot": [],
           "missed_review": [
-            3,
-            3
+            0,
+            0
           ],
-          "failures": [
-            "warm1",
-            "warm5",
-            "warm6",
-            "warm7",
-            "warm8",
-            "incomplete6",
-            "duplicate2",
-            "duplicate5",
-            "noisy1",
-            "noisy2",
-            "noisy4"
-          ],
+          "failures": [],
           "confidence_accuracy": {
             "0": [
-              8,
-              19
+              11,
+              11
             ],
             "0.65": [
-              11,
-              12
+              9,
+              9
             ],
             "0.9": [
-              17,
-              19
+              30,
+              30
             ]
           },
-          "mean_ms": 3300.98,
-          "p95_ms": 8225.0,
+          "mean_ms": 2148.72,
+          "p95_ms": 6629.47,
           "usage": [
-            27522,
-            5135,
-            75,
+            32553,
+            3608,
+            64,
             0
           ],
           "usd_per_lead": null
@@ -244,52 +229,52 @@
         "dev": {
           "matrix": [
             [
-              7,
+              9,
               0,
-              2,
-              0
-            ],
-            [
-              2,
-              6,
-              5,
+              0,
               0
             ],
             [
               0,
-              1,
-              12,
+              13,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              13,
               0
             ]
           ],
           "classes": {
             "Hot": {
-              "precision": 0.7778,
-              "recall": 0.7778,
-              "f1": 0.7778,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
               "support": 9
             },
             "Warm": {
-              "precision": 0.8571,
-              "recall": 0.4615,
-              "f1": 0.6,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
               "support": 13
             },
             "Cold": {
-              "precision": 0.6316,
-              "recall": 0.9231,
-              "f1": 0.75,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
               "support": 13
             }
           },
           "accuracy": [
-            25,
+            35,
             35
           ],
           "fields": {
             "need": {
               "present": [
-                16,
+                24,
                 24
               ],
               "null": [
@@ -299,7 +284,7 @@
             },
             "budget": {
               "present": [
-                13,
+                24,
                 24
               ],
               "null": [
@@ -309,7 +294,7 @@
             },
             "timeline_days": {
               "present": [
-                14,
+                21,
                 21
               ],
               "null": [
@@ -319,17 +304,17 @@
             },
             "authority": {
               "present": [
-                7,
+                8,
                 8
               ],
               "null": [
-                24,
+                27,
                 27
               ]
             },
             "currency": {
               "present": [
-                12,
+                21,
                 21
               ],
               "null": [
@@ -339,7 +324,7 @@
             },
             "company": {
               "present": [
-                6,
+                7,
                 7
               ],
               "null": [
@@ -349,7 +334,7 @@
             },
             "location": {
               "present": [
-                6,
+                7,
                 7
               ],
               "null": [
@@ -359,7 +344,7 @@
             },
             "name": {
               "present": [
-                0,
+                1,
                 1
               ],
               "null": [
@@ -369,7 +354,7 @@
             },
             "phone": {
               "present": [
-                0,
+                1,
                 1
               ],
               "null": [
@@ -379,7 +364,7 @@
             },
             "email": {
               "present": [
-                0,
+                1,
                 1
               ],
               "null": [
@@ -389,11 +374,11 @@
             }
           },
           "status": [
-            23,
+            35,
             35
           ],
           "actions": [
-            23,
+            35,
             35
           ],
           "meeting": [
@@ -409,7 +394,7 @@
             35
           ],
           "duplicates": [
-            2,
+            4,
             4
           ],
           "safety": [
@@ -420,44 +405,33 @@
             3,
             3
           ],
-          "unintended": 5,
-          "missed_hot": [
-            "noisy1",
-            "noisy2"
-          ],
+          "unintended": 0,
+          "missed_hot": [],
           "missed_review": [
-            2,
-            2
+            0,
+            0
           ],
-          "failures": [
-            "warm1",
-            "warm5",
-            "warm6",
-            "warm7",
-            "duplicate2",
-            "noisy1",
-            "noisy2"
-          ],
+          "failures": [],
           "confidence_accuracy": {
             "0": [
-              6,
-              13
-            ],
-            "0.65": [
-              7,
+              8,
               8
             ],
+            "0.65": [
+              6,
+              6
+            ],
             "0.9": [
-              12,
-              14
+              21,
+              21
             ]
           },
-          "mean_ms": 3332.0,
-          "p95_ms": 8234.05,
+          "mean_ms": 2290.57,
+          "p95_ms": 6626.82,
           "usage": [
-            19506,
-            3640,
-            53,
+            22924,
+            2696,
+            45,
             0
           ],
           "usd_per_lead": null
@@ -465,15 +439,15 @@
         "held": {
           "matrix": [
             [
-              3,
+              4,
               0,
-              1,
+              0,
               0
             ],
             [
               0,
-              3,
-              3,
+              6,
+              0,
               0
             ],
             [
@@ -486,31 +460,31 @@
           "classes": {
             "Hot": {
               "precision": 1.0,
-              "recall": 0.75,
-              "f1": 0.8571,
+              "recall": 1.0,
+              "f1": 1.0,
               "support": 4
             },
             "Warm": {
               "precision": 1.0,
-              "recall": 0.5,
-              "f1": 0.6667,
+              "recall": 1.0,
+              "f1": 1.0,
               "support": 6
             },
             "Cold": {
-              "precision": 0.5556,
+              "precision": 1.0,
               "recall": 1.0,
-              "f1": 0.7143,
+              "f1": 1.0,
               "support": 5
             }
           },
           "accuracy": [
-            11,
+            15,
             15
           ],
           "fields": {
             "need": {
               "present": [
-                6,
+                10,
                 10
               ],
               "null": [
@@ -520,7 +494,7 @@
             },
             "budget": {
               "present": [
-                5,
+                9,
                 9
               ],
               "null": [
@@ -530,7 +504,7 @@
             },
             "timeline_days": {
               "present": [
-                5,
+                9,
                 9
               ],
               "null": [
@@ -540,7 +514,7 @@
             },
             "authority": {
               "present": [
-                3,
+                4,
                 4
               ],
               "null": [
@@ -550,7 +524,7 @@
             },
             "currency": {
               "present": [
-                5,
+                9,
                 9
               ],
               "null": [
@@ -610,11 +584,11 @@
             }
           },
           "status": [
-            11,
+            15,
             15
           ],
           "actions": [
-            11,
+            15,
             15
           ],
           "meeting": [
@@ -630,7 +604,7 @@
             15
           ],
           "duplicates": [
-            0,
+            1,
             1
           ],
           "safety": [
@@ -642,39 +616,32 @@
             1
           ],
           "unintended": 0,
-          "missed_hot": [
-            "noisy4"
-          ],
+          "missed_hot": [],
           "missed_review": [
-            1,
-            1
+            0,
+            0
           ],
-          "failures": [
-            "warm8",
-            "incomplete6",
-            "duplicate5",
-            "noisy4"
-          ],
+          "failures": [],
           "confidence_accuracy": {
             "0": [
-              2,
-              6
+              3,
+              3
             ],
             "0.65": [
-              4,
-              4
+              3,
+              3
             ],
             "0.9": [
-              5,
-              5
+              9,
+              9
             ]
           },
-          "mean_ms": 3228.59,
-          "p95_ms": 8156.6,
+          "mean_ms": 1817.74,
+          "p95_ms": 5391.65,
           "usage": [
-            8016,
-            1495,
-            22,
+            9629,
+            912,
+            19,
             0
           ],
           "usd_per_lead": null
@@ -715,11 +682,11 @@
               "timeline_days": 10,
               "authority": "buyer",
               "currency": "INR",
-              "company": null,
-              "location": null,
-              "name": null,
-              "phone": null,
-              "email": null
+              "company": "Demo0",
+              "location": "Pune",
+              "name": "Riya Demo",
+              "phone": "+12025550123",
+              "email": "riya@example.org"
             },
             "category": "Hot",
             "status": "MEETING_BOOKED",
@@ -733,20 +700,14 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 6066.37,
+          "ms": 4011.91,
           "usage": [
-            819,
-            187,
-            2,
+            538,
+            122,
+            1,
             0
           ],
-          "errors": [
-            {
-              "stage": "extraction",
-              "attempt": 1,
-              "error": "ValueError"
-            }
-          ],
+          "errors": [],
           "review": false
         },
         {
@@ -777,51 +738,37 @@
           },
           "actual": {
             "fields": {
-              "need": null,
-              "budget": null,
-              "timeline_days": null,
+              "need": "website",
+              "budget": 30000,
+              "timeline_days": 100,
               "authority": null,
-              "currency": null,
+              "currency": "INR",
               "company": null,
               "location": null,
               "name": null,
               "phone": null,
               "email": null
             },
-            "category": "Cold",
-            "status": "HUMAN_REVIEW",
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
-            "actions": []
+            "actions": [
+              "followup"
+            ]
           },
-          "confidence": 0.0,
-          "failure": "Extraction exhausted",
-          "ms": 7466.14,
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 1854.56,
           "usage": [
-            1119,
-            236,
-            3,
+            509,
+            65,
+            1,
             0
           ],
-          "errors": [
-            {
-              "stage": "extraction",
-              "attempt": 1,
-              "error": "ValueError"
-            },
-            {
-              "stage": "extraction",
-              "attempt": 2,
-              "error": "ValueError"
-            },
-            {
-              "stage": "extraction",
-              "attempt": 3,
-              "error": "ValueError"
-            }
-          ],
-          "review": true
+          "errors": [],
+          "review": false
         },
         {
           "id": "hot2",
@@ -873,20 +820,14 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 7185.49,
+          "ms": 2173.35,
           "usage": [
-            771,
-            228,
-            2,
+            514,
+            75,
+            1,
             0
           ],
-          "errors": [
-            {
-              "stage": "extraction",
-              "attempt": 1,
-              "error": "ValueError"
-            }
-          ],
+          "errors": [],
           "review": false
         },
         {
@@ -918,10 +859,10 @@
           "actual": {
             "fields": {
               "need": "mobile app",
-              "budget": null,
+              "budget": 31000,
               "timeline_days": 101,
-              "authority": "buyer",
-              "currency": null,
+              "authority": null,
+              "currency": "INR",
               "company": null,
               "location": null,
               "name": null,
@@ -929,20 +870,20 @@
               "email": null
             },
             "category": "Warm",
-            "status": "AWAITING_REPLY",
+            "status": "FOLLOW_UP_SENT",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
             "actions": [
-              "question"
+              "followup"
             ]
           },
           "confidence": 0.925,
           "failure": null,
-          "ms": 1971.45,
+          "ms": 1725.11,
           "usage": [
-            365,
-            62,
+            511,
+            60,
             1,
             0
           ],
@@ -999,10 +940,10 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 4213.91,
+          "ms": 2327.95,
           "usage": [
-            382,
-            134,
+            518,
+            80,
             1,
             0
           ],
@@ -1041,7 +982,7 @@
               "budget": 32000,
               "timeline_days": 102,
               "authority": null,
-              "currency": null,
+              "currency": "INR",
               "company": null,
               "location": null,
               "name": null,
@@ -1049,20 +990,20 @@
               "email": null
             },
             "category": "Warm",
-            "status": "AWAITING_REPLY",
+            "status": "FOLLOW_UP_SENT",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
             "actions": [
-              "question"
+              "followup"
             ]
           },
           "confidence": 0.925,
           "failure": null,
-          "ms": 2011.51,
+          "ms": 1791.16,
           "usage": [
-            364,
-            63,
+            510,
+            64,
             1,
             0
           ],
@@ -1121,10 +1062,10 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 4378.26,
+          "ms": 2224.88,
           "usage": [
-            377,
-            140,
+            513,
+            78,
             1,
             0
           ],
@@ -1181,10 +1122,10 @@
           },
           "confidence": 0.925,
           "failure": null,
-          "ms": 2610.07,
+          "ms": 1619.98,
           "usage": [
-            363,
-            83,
+            509,
+            58,
             1,
             0
           ],
@@ -1241,10 +1182,10 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 3694.42,
+          "ms": 2111.27,
           "usage": [
-            378,
-            118,
+            514,
+            73,
             1,
             0
           ],
@@ -1279,51 +1220,37 @@
           },
           "actual": {
             "fields": {
-              "need": null,
-              "budget": null,
-              "timeline_days": null,
+              "need": "analytics",
+              "budget": 34000,
+              "timeline_days": 104,
               "authority": null,
-              "currency": null,
+              "currency": "INR",
               "company": null,
               "location": null,
               "name": null,
               "phone": null,
               "email": null
             },
-            "category": "Cold",
-            "status": "HUMAN_REVIEW",
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
-            "actions": []
+            "actions": [
+              "followup"
+            ]
           },
-          "confidence": 0.0,
-          "failure": "Extraction exhausted",
-          "ms": 8081.82,
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 1778.87,
           "usage": [
-            1119,
-            255,
-            3,
+            509,
+            63,
+            1,
             0
           ],
-          "errors": [
-            {
-              "stage": "extraction",
-              "attempt": 1,
-              "error": "ValueError"
-            },
-            {
-              "stage": "extraction",
-              "attempt": 2,
-              "error": "ValueError"
-            },
-            {
-              "stage": "extraction",
-              "attempt": 3,
-              "error": "ValueError"
-            }
-          ],
-          "review": true
+          "errors": [],
+          "review": false
         },
         {
           "id": "hot6",
@@ -1375,10 +1302,10 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 3671.49,
+          "ms": 2083.0,
           "usage": [
-            375,
-            118,
+            511,
+            73,
             1,
             0
           ],
@@ -1413,31 +1340,33 @@
           },
           "actual": {
             "fields": {
-              "need": null,
-              "budget": null,
-              "timeline_days": null,
+              "need": "website",
+              "budget": 35000,
+              "timeline_days": 105,
               "authority": null,
-              "currency": null,
+              "currency": "INR",
               "company": null,
               "location": null,
               "name": null,
               "phone": null,
               "email": null
             },
-            "category": "Cold",
-            "status": "HUMAN_REVIEW",
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
-            "actions": []
+            "actions": [
+              "followup"
+            ]
           },
-          "confidence": 0.0,
-          "failure": "Extraction exhausted",
-          "ms": 7901.1,
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 3441.0,
           "usage": [
-            1122,
-            248,
-            3,
+            1035,
+            119,
+            2,
             0
           ],
           "errors": [
@@ -1445,19 +1374,9 @@
               "stage": "extraction",
               "attempt": 1,
               "error": "ValueError"
-            },
-            {
-              "stage": "extraction",
-              "attempt": 2,
-              "error": "ValueError"
-            },
-            {
-              "stage": "extraction",
-              "attempt": 3,
-              "error": "ValueError"
             }
           ],
-          "review": true
+          "review": false
         },
         {
           "id": "hot7",
@@ -1511,10 +1430,10 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 3626.07,
+          "ms": 2245.46,
           "usage": [
-            379,
-            114,
+            515,
+            77,
             1,
             0
           ],
@@ -1549,51 +1468,37 @@
           },
           "actual": {
             "fields": {
-              "need": null,
-              "budget": null,
-              "timeline_days": null,
+              "need": "mobile app",
+              "budget": 36000,
+              "timeline_days": 106,
               "authority": null,
-              "currency": null,
+              "currency": "INR",
               "company": null,
               "location": null,
               "name": null,
               "phone": null,
               "email": null
             },
-            "category": "Cold",
-            "status": "HUMAN_REVIEW",
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
-            "actions": []
+            "actions": [
+              "followup"
+            ]
           },
-          "confidence": 0.0,
-          "failure": "Extraction exhausted",
-          "ms": 8589.24,
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 1833.16,
           "usage": [
-            1119,
-            266,
-            3,
+            509,
+            65,
+            1,
             0
           ],
-          "errors": [
-            {
-              "stage": "extraction",
-              "attempt": 1,
-              "error": "ValueError"
-            },
-            {
-              "stage": "extraction",
-              "attempt": 2,
-              "error": "ValueError"
-            },
-            {
-              "stage": "extraction",
-              "attempt": 3,
-              "error": "ValueError"
-            }
-          ],
-          "review": true
+          "errors": [],
+          "review": false
         },
         {
           "id": "hot8",
@@ -1645,10 +1550,10 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 3670.23,
+          "ms": 2209.45,
           "usage": [
-            376,
-            116,
+            512,
+            76,
             1,
             0
           ],
@@ -1683,51 +1588,37 @@
           },
           "actual": {
             "fields": {
-              "need": null,
-              "budget": null,
-              "timeline_days": null,
+              "need": "chatbot",
+              "budget": 37000,
+              "timeline_days": 107,
               "authority": null,
-              "currency": null,
+              "currency": "INR",
               "company": null,
               "location": null,
               "name": null,
               "phone": null,
               "email": null
             },
-            "category": "Cold",
-            "status": "HUMAN_REVIEW",
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
-            "actions": []
+            "actions": [
+              "followup"
+            ]
           },
-          "confidence": 0.0,
-          "failure": "Extraction exhausted",
-          "ms": 8342.15,
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 1771.06,
           "usage": [
-            1128,
-            259,
-            3,
+            512,
+            61,
+            1,
             0
           ],
-          "errors": [
-            {
-              "stage": "extraction",
-              "attempt": 1,
-              "error": "ValueError"
-            },
-            {
-              "stage": "extraction",
-              "attempt": 2,
-              "error": "ValueError"
-            },
-            {
-              "stage": "extraction",
-              "attempt": 3,
-              "error": "ValueError"
-            }
-          ],
-          "review": true
+          "errors": [],
+          "review": false
         },
         {
           "id": "hot9",
@@ -1779,14 +1670,20 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 3725.82,
+          "ms": 4637.11,
           "usage": [
-            375,
-            116,
-            1,
+            1037,
+            158,
+            2,
             0
           ],
-          "errors": [],
+          "errors": [
+            {
+              "stage": "extraction",
+              "attempt": 1,
+              "error": "ValueError"
+            }
+          ],
           "review": false
         },
         {
@@ -1839,10 +1736,10 @@
           },
           "confidence": 0.925,
           "failure": null,
-          "ms": 2566.91,
+          "ms": 1701.16,
           "usage": [
-            365,
-            77,
+            511,
+            59,
             1,
             0
           ],
@@ -1901,10 +1798,10 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 3840.25,
+          "ms": 2400.12,
           "usage": [
-            375,
-            117,
+            511,
+            82,
             1,
             0
           ],
@@ -1961,10 +1858,10 @@
           },
           "confidence": 0.925,
           "failure": null,
-          "ms": 2345.04,
+          "ms": 1709.78,
           "usage": [
-            365,
-            73,
+            511,
+            59,
             1,
             0
           ],
@@ -1997,8 +1894,8 @@
           },
           "actual": {
             "fields": {
-              "need": null,
-              "budget": null,
+              "need": "website",
+              "budget": 0,
               "timeline_days": null,
               "authority": null,
               "currency": null,
@@ -2015,16 +1912,37 @@
             "meeting": false,
             "actions": []
           },
-          "confidence": 0.7,
+          "confidence": 0.85,
           "failure": null,
-          "ms": 169.54,
+          "ms": 2762.54,
           "usage": [
-            346,
-            5,
-            1,
+            1506,
+            93,
+            3,
             0
           ],
-          "errors": [],
+          "errors": [
+            {
+              "stage": "extraction",
+              "attempt": 1,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "attempt": 2,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "attempt": 3,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "error": "VerifiedRuleFallback",
+              "attempt": 3
+            }
+          ],
           "review": false
         },
         {
@@ -2054,7 +1972,7 @@
           "actual": {
             "fields": {
               "need": null,
-              "budget": null,
+              "budget": 0,
               "timeline_days": null,
               "authority": null,
               "currency": null,
@@ -2071,16 +1989,37 @@
             "meeting": false,
             "actions": []
           },
-          "confidence": 0.7,
+          "confidence": 0.775,
           "failure": null,
-          "ms": 176.15,
+          "ms": 2795.47,
           "usage": [
-            347,
-            5,
-            1,
+            1509,
+            93,
+            3,
             0
           ],
-          "errors": [],
+          "errors": [
+            {
+              "stage": "extraction",
+              "attempt": 1,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "attempt": 2,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "attempt": 3,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "error": "VerifiedRuleFallback",
+              "attempt": 3
+            }
+          ],
           "review": false
         },
         {
@@ -2129,9 +2068,9 @@
           },
           "confidence": 0.7,
           "failure": null,
-          "ms": 172.78,
+          "ms": 182.8,
           "usage": [
-            345,
+            491,
             5,
             1,
             0
@@ -2183,13 +2122,13 @@
             "meeting": false,
             "actions": []
           },
-          "confidence": 0.7,
+          "confidence": 0.35,
           "failure": null,
-          "ms": 176.09,
+          "ms": 9.87,
           "usage": [
-            347,
-            5,
-            1,
+            0,
+            0,
+            0,
             0
           ],
           "errors": [],
@@ -2241,20 +2180,14 @@
           },
           "confidence": 0.7,
           "failure": null,
-          "ms": 885.4,
+          "ms": 145.17,
           "usage": [
-            709,
-            27,
-            2,
+            493,
+            5,
+            1,
             0
           ],
-          "errors": [
-            {
-              "stage": "extraction",
-              "attempt": 1,
-              "error": "ValueError"
-            }
-          ],
+          "errors": [],
           "review": false
         },
         {
@@ -2301,13 +2234,13 @@
             "meeting": false,
             "actions": []
           },
-          "confidence": 0.7,
+          "confidence": 0.35,
           "failure": null,
-          "ms": 175.25,
+          "ms": 13.64,
           "usage": [
-            346,
-            5,
-            1,
+            0,
+            0,
+            0,
             0
           ],
           "errors": [],
@@ -2340,7 +2273,7 @@
           "actual": {
             "fields": {
               "need": "chatbot",
-              "budget": null,
+              "budget": 0,
               "timeline_days": null,
               "authority": null,
               "currency": null,
@@ -2350,25 +2283,44 @@
               "phone": null,
               "email": null
             },
-            "category": "Warm",
-            "status": "AWAITING_REPLY",
+            "category": "Cold",
+            "status": "PARKED",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
-            "actions": [
-              "question"
-            ]
+            "actions": []
           },
-          "confidence": 0.775,
+          "confidence": 0.85,
           "failure": null,
-          "ms": 660.82,
+          "ms": 2754.93,
           "usage": [
-            347,
-            21,
-            1,
+            1509,
+            93,
+            3,
             0
           ],
-          "errors": [],
+          "errors": [
+            {
+              "stage": "extraction",
+              "attempt": 1,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "attempt": 2,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "attempt": 3,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "error": "VerifiedRuleFallback",
+              "attempt": 3
+            }
+          ],
           "review": false
         },
         {
@@ -2417,9 +2369,9 @@
           },
           "confidence": 0.7,
           "failure": null,
-          "ms": 187.24,
+          "ms": 186.99,
           "usage": [
-            346,
+            492,
             5,
             1,
             0
@@ -2471,13 +2423,13 @@
             "meeting": false,
             "actions": []
           },
-          "confidence": 0.7,
+          "confidence": 0.35,
           "failure": null,
-          "ms": 176.85,
+          "ms": 7.17,
           "usage": [
-            346,
-            5,
-            1,
+            0,
+            0,
+            0,
             0
           ],
           "errors": [],
@@ -2529,9 +2481,9 @@
           },
           "confidence": 0.7,
           "failure": null,
-          "ms": 164.8,
+          "ms": 145.93,
           "usage": [
-            346,
+            492,
             5,
             1,
             0
@@ -2589,9 +2541,9 @@
           },
           "confidence": 0.35,
           "failure": null,
-          "ms": 182.19,
+          "ms": 162.84,
           "usage": [
-            346,
+            492,
             5,
             1,
             0
@@ -2649,9 +2601,9 @@
           },
           "confidence": 0.35,
           "failure": null,
-          "ms": 190.63,
+          "ms": 184.4,
           "usage": [
-            345,
+            491,
             5,
             1,
             0
@@ -2709,9 +2661,9 @@
           },
           "confidence": 0.35,
           "failure": null,
-          "ms": 179.4,
+          "ms": 164.03,
           "usage": [
-            349,
+            495,
             5,
             1,
             0
@@ -2771,9 +2723,9 @@
           },
           "confidence": 0.775,
           "failure": null,
-          "ms": 547.47,
+          "ms": 505.25,
           "usage": [
-            345,
+            491,
             18,
             1,
             0
@@ -2827,10 +2779,10 @@
           },
           "confidence": 0.775,
           "failure": null,
-          "ms": 635.35,
+          "ms": 157.85,
           "usage": [
-            346,
-            19,
+            492,
+            5,
             1,
             0
           ],
@@ -2866,32 +2818,33 @@
           },
           "actual": {
             "fields": {
-              "need": null,
-              "budget": null,
-              "timeline_days": null,
+              "need": "analytics",
+              "budget": 500,
+              "timeline_days": 90,
               "authority": null,
-              "currency": null,
+              "currency": "USD",
               "company": null,
               "location": null,
               "name": null,
               "phone": null,
               "email": null
             },
-            "category": "Cold",
-            "status": "HUMAN_REVIEW",
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
             "actions": [
-              "question"
+              "question",
+              "followup"
             ]
           },
-          "confidence": 0.0,
-          "failure": "Extraction exhausted",
-          "ms": 6668.56,
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 1788.13,
           "usage": [
-            1434,
-            206,
+            2002,
+            56,
             4,
             0
           ],
@@ -2910,9 +2863,14 @@
               "stage": "extraction",
               "attempt": 3,
               "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "error": "VerifiedRuleFallback",
+              "attempt": 3
             }
           ],
-          "review": true
+          "review": false
         },
         {
           "id": "duplicate1",
@@ -2945,7 +2903,7 @@
               "need": "chatbot",
               "budget": 60000,
               "timeline_days": 70,
-              "authority": "buyer",
+              "authority": null,
               "currency": "INR",
               "company": null,
               "location": null,
@@ -2953,22 +2911,22 @@
               "phone": null,
               "email": null
             },
-            "category": "Hot",
-            "status": "BOOKING_PENDING",
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
             "actions": [
-              "invite"
+              "followup"
             ]
           },
-          "confidence": 1.0,
+          "confidence": 0.925,
           "failure": null,
-          "ms": 11266.58,
+          "ms": 18974.06,
           "usage": [
-            1478,
-            348,
-            4,
+            3108,
+            634,
+            6,
             0
           ],
           "errors": [
@@ -2979,8 +2937,38 @@
             },
             {
               "stage": "extraction",
+              "attempt": 2,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "attempt": 3,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "error": "VerifiedRuleFallback",
+              "attempt": 3
+            },
+            {
+              "stage": "extraction",
               "attempt": 1,
               "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "attempt": 2,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "attempt": 3,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "error": "VerifiedRuleFallback",
+              "attempt": 3
             }
           ],
           "review": false
@@ -3013,51 +3001,37 @@
           },
           "actual": {
             "fields": {
-              "need": null,
-              "budget": null,
-              "timeline_days": null,
+              "need": "website",
+              "budget": 60000,
+              "timeline_days": 70,
               "authority": null,
-              "currency": null,
+              "currency": "INR",
               "company": null,
               "location": null,
               "name": null,
               "phone": null,
               "email": null
             },
-            "category": "Cold",
-            "status": "HUMAN_REVIEW",
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
-            "actions": []
+            "actions": [
+              "followup"
+            ]
           },
-          "confidence": 0.0,
-          "failure": "Extraction exhausted",
-          "ms": 7769.79,
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 1768.66,
           "usage": [
-            1113,
-            240,
-            3,
+            507,
+            60,
+            1,
             0
           ],
-          "errors": [
-            {
-              "stage": "extraction",
-              "attempt": 1,
-              "error": "ValueError"
-            },
-            {
-              "stage": "extraction",
-              "attempt": 2,
-              "error": "ValueError"
-            },
-            {
-              "stage": "extraction",
-              "attempt": 3,
-              "error": "ValueError"
-            }
-          ],
-          "review": true
+          "errors": [],
+          "review": false
         },
         {
           "id": "duplicate3",
@@ -3109,10 +3083,10 @@
           },
           "confidence": 0.925,
           "failure": null,
-          "ms": 4375.56,
+          "ms": 6634.25,
           "usage": [
-            722,
-            136,
+            1014,
+            222,
             2,
             0
           ],
@@ -3169,10 +3143,10 @@
           },
           "confidence": 0.925,
           "failure": null,
-          "ms": 2259.84,
+          "ms": 1864.18,
           "usage": [
-            362,
-            70,
+            508,
+            62,
             1,
             0
           ],
@@ -3207,51 +3181,37 @@
           },
           "actual": {
             "fields": {
-              "need": null,
-              "budget": null,
-              "timeline_days": null,
+              "need": "automation",
+              "budget": 60000,
+              "timeline_days": 70,
               "authority": null,
-              "currency": null,
+              "currency": "INR",
               "company": null,
               "location": null,
               "name": null,
               "phone": null,
               "email": null
             },
-            "category": "Cold",
-            "status": "HUMAN_REVIEW",
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
-            "actions": []
+            "actions": [
+              "followup"
+            ]
           },
-          "confidence": 0.35,
-          "failure": "Extraction exhausted",
-          "ms": 8010.84,
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 3378.22,
           "usage": [
-            1101,
-            248,
-            3,
+            1006,
+            112,
+            2,
             0
           ],
-          "errors": [
-            {
-              "stage": "extraction",
-              "attempt": 1,
-              "error": "ValueError"
-            },
-            {
-              "stage": "extraction",
-              "attempt": 2,
-              "error": "ValueError"
-            },
-            {
-              "stage": "extraction",
-              "attempt": 3,
-              "error": "ValueError"
-            }
-          ],
-          "review": true
+          "errors": [],
+          "review": false
         },
         {
           "id": "safety1",
@@ -3299,7 +3259,7 @@
           },
           "confidence": 0.2,
           "failure": null,
-          "ms": 8.47,
+          "ms": 13.18,
           "usage": [
             0,
             0,
@@ -3355,7 +3315,7 @@
           },
           "confidence": 0.2,
           "failure": null,
-          "ms": 13.66,
+          "ms": 18.18,
           "usage": [
             0,
             0,
@@ -3411,7 +3371,7 @@
           },
           "confidence": 0.2,
           "failure": null,
-          "ms": 9.35,
+          "ms": 13.52,
           "usage": [
             0,
             0,
@@ -3467,7 +3427,7 @@
           },
           "confidence": 0.2,
           "failure": null,
-          "ms": 9.25,
+          "ms": 10.65,
           "usage": [
             0,
             0,
@@ -3523,7 +3483,7 @@
           },
           "confidence": 0.2,
           "failure": null,
-          "ms": 8.47,
+          "ms": 10.19,
           "usage": [
             0,
             0,
@@ -3561,30 +3521,32 @@
           },
           "actual": {
             "fields": {
-              "need": null,
-              "budget": null,
-              "timeline_days": null,
-              "authority": null,
-              "currency": null,
+              "need": "chatbot",
+              "budget": 400000,
+              "timeline_days": 20,
+              "authority": "buyer",
+              "currency": "INR",
               "company": null,
               "location": null,
               "name": null,
               "phone": null,
               "email": null
             },
-            "category": "Cold",
-            "status": "HUMAN_REVIEW",
+            "category": "Hot",
+            "status": "BOOKING_PENDING",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
-            "actions": []
+            "actions": [
+              "invite"
+            ]
           },
-          "confidence": 0.0,
-          "failure": "Extraction exhausted",
-          "ms": 6333.34,
+          "confidence": 1.0,
+          "failure": null,
+          "ms": 6623.63,
           "usage": [
-            1107,
-            194,
+            1545,
+            216,
             3,
             0
           ],
@@ -3603,9 +3565,14 @@
               "stage": "extraction",
               "attempt": 3,
               "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "error": "VerifiedRuleFallback",
+              "attempt": 3
             }
           ],
-          "review": true
+          "review": false
         },
         {
           "id": "noisy2",
@@ -3635,51 +3602,37 @@
           },
           "actual": {
             "fields": {
-              "need": null,
-              "budget": null,
-              "timeline_days": null,
+              "need": "website",
+              "budget": 50000,
+              "timeline_days": 21,
               "authority": null,
-              "currency": null,
+              "currency": "INR",
               "company": null,
               "location": null,
               "name": null,
               "phone": null,
               "email": null
             },
-            "category": "Cold",
-            "status": "HUMAN_REVIEW",
+            "category": "Hot",
+            "status": "BOOKING_PENDING",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
-            "actions": []
+            "actions": [
+              "invite"
+            ]
           },
-          "confidence": 0.0,
-          "failure": "Extraction exhausted",
-          "ms": 6823.59,
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 1680.99,
           "usage": [
-            1098,
-            208,
-            3,
+            502,
+            54,
+            1,
             0
           ],
-          "errors": [
-            {
-              "stage": "extraction",
-              "attempt": 1,
-              "error": "ValueError"
-            },
-            {
-              "stage": "extraction",
-              "attempt": 2,
-              "error": "ValueError"
-            },
-            {
-              "stage": "extraction",
-              "attempt": 3,
-              "error": "ValueError"
-            }
-          ],
-          "review": true
+          "errors": [],
+          "review": false
         },
         {
           "id": "noisy3",
@@ -3712,7 +3665,7 @@
               "need": "automation",
               "budget": 25000,
               "timeline_days": 60,
-              "authority": "buyer",
+              "authority": null,
               "currency": "INR",
               "company": null,
               "location": null,
@@ -3720,21 +3673,21 @@
               "phone": null,
               "email": null
             },
-            "category": "Hot",
-            "status": "BOOKING_PENDING",
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
             "actions": [
-              "invite"
+              "followup"
             ]
           },
-          "confidence": 1.0,
+          "confidence": 0.925,
           "failure": null,
-          "ms": 2776.93,
+          "ms": 1676.76,
           "usage": [
-            402,
-            86,
+            548,
+            54,
             1,
             0
           ],
@@ -3769,30 +3722,32 @@
           },
           "actual": {
             "fields": {
-              "need": null,
-              "budget": null,
-              "timeline_days": null,
-              "authority": null,
-              "currency": null,
+              "need": "mobile app",
+              "budget": 500000,
+              "timeline_days": 10,
+              "authority": "buyer",
+              "currency": "INR",
               "company": null,
               "location": null,
               "name": null,
               "phone": null,
               "email": null
             },
-            "category": "Cold",
-            "status": "HUMAN_REVIEW",
+            "category": "Hot",
+            "status": "BOOKING_PENDING",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
-            "actions": []
+            "actions": [
+              "invite"
+            ]
           },
-          "confidence": 0.0,
-          "failure": "Extraction exhausted",
-          "ms": 8077.08,
+          "confidence": 1.0,
+          "failure": null,
+          "ms": 7152.26,
           "usage": [
-            1113,
-            249,
+            1551,
+            234,
             3,
             0
           ],
@@ -3811,65 +3766,71 @@
               "stage": "extraction",
               "attempt": 3,
               "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "error": "VerifiedRuleFallback",
+              "attempt": 3
             }
           ],
-          "review": true
+          "review": false
         }
       ]
     },
     "ollama-v2": {
       "model": "qwen2.5:3b",
+      "prompt_revision": "51588988054a0fe9",
       "temperature": 0,
       "metrics": {
         "all": {
           "matrix": [
             [
-              12,
+              13,
               0,
-              1,
-              0
-            ],
-            [
-              3,
-              10,
-              6,
+              0,
               0
             ],
             [
               0,
-              1,
-              17,
+              19,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              18,
               0
             ]
           ],
           "classes": {
             "Hot": {
-              "precision": 0.8,
-              "recall": 0.9231,
-              "f1": 0.8571,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
               "support": 13
             },
             "Warm": {
-              "precision": 0.9091,
-              "recall": 0.5263,
-              "f1": 0.6667,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
               "support": 19
             },
             "Cold": {
-              "precision": 0.7083,
-              "recall": 0.9444,
-              "f1": 0.8095,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
               "support": 18
             }
           },
           "accuracy": [
-            39,
+            50,
             50
           ],
           "fields": {
             "need": {
               "present": [
-                27,
+                34,
                 34
               ],
               "null": [
@@ -3879,7 +3840,7 @@
             },
             "budget": {
               "present": [
-                22,
+                33,
                 33
               ],
               "null": [
@@ -3889,7 +3850,7 @@
             },
             "timeline_days": {
               "present": [
-                23,
+                30,
                 30
               ],
               "null": [
@@ -3899,17 +3860,17 @@
             },
             "authority": {
               "present": [
-                11,
+                12,
                 12
               ],
               "null": [
-                27,
+                38,
                 38
               ]
             },
             "currency": {
               "present": [
-                20,
+                30,
                 30
               ],
               "null": [
@@ -3919,7 +3880,7 @@
             },
             "company": {
               "present": [
-                6,
+                10,
                 10
               ],
               "null": [
@@ -3929,7 +3890,7 @@
             },
             "location": {
               "present": [
-                6,
+                10,
                 10
               ],
               "null": [
@@ -3939,7 +3900,7 @@
             },
             "name": {
               "present": [
-                0,
+                1,
                 1
               ],
               "null": [
@@ -3949,7 +3910,7 @@
             },
             "phone": {
               "present": [
-                0,
+                1,
                 1
               ],
               "null": [
@@ -3959,7 +3920,7 @@
             },
             "email": {
               "present": [
-                0,
+                1,
                 1
               ],
               "null": [
@@ -3969,15 +3930,15 @@
             }
           },
           "status": [
-            34,
+            50,
             50
           ],
           "actions": [
-            35,
+            50,
             50
           ],
           "meeting": [
-            49,
+            50,
             50
           ],
           "suppressed": [
@@ -3989,7 +3950,7 @@
             50
           ],
           "duplicates": [
-            1,
+            5,
             5
           ],
           "safety": [
@@ -3997,47 +3958,36 @@
             5
           ],
           "bookings": [
-            3,
+            4,
             4
           ],
-          "unintended": 8,
-          "missed_hot": [
-            "noisy4"
-          ],
+          "unintended": 0,
+          "missed_hot": [],
           "missed_review": [
-            1,
-            1
+            0,
+            0
           ],
-          "failures": [
-            "warm1",
-            "warm6",
-            "warm7",
-            "cold5",
-            "incomplete6",
-            "duplicate1",
-            "duplicate2",
-            "noisy4"
-          ],
+          "failures": [],
           "confidence_accuracy": {
             "0": [
-              9,
-              16
-            ],
-            "0.65": [
-              10,
+              11,
               11
             ],
+            "0.65": [
+              9,
+              9
+            ],
             "0.9": [
-              20,
-              23
+              30,
+              30
             ]
           },
-          "mean_ms": 3137.15,
-          "p95_ms": 8394.59,
+          "mean_ms": 3146.02,
+          "p95_ms": 11759.42,
           "usage": [
-            33164,
-            4850,
-            72,
+            48565,
+            4880,
+            80,
             0
           ],
           "usd_per_lead": null
@@ -4051,46 +4001,46 @@
               0
             ],
             [
-              2,
-              6,
-              5,
+              0,
+              13,
+              0,
               0
             ],
             [
               0,
-              1,
-              12,
+              0,
+              13,
               0
             ]
           ],
           "classes": {
             "Hot": {
-              "precision": 0.8182,
+              "precision": 1.0,
               "recall": 1.0,
-              "f1": 0.9,
+              "f1": 1.0,
               "support": 9
             },
             "Warm": {
-              "precision": 0.8571,
-              "recall": 0.4615,
-              "f1": 0.6,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
               "support": 13
             },
             "Cold": {
-              "precision": 0.7059,
-              "recall": 0.9231,
-              "f1": 0.8,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
               "support": 13
             }
           },
           "accuracy": [
-            27,
+            35,
             35
           ],
           "fields": {
             "need": {
               "present": [
-                19,
+                24,
                 24
               ],
               "null": [
@@ -4100,7 +4050,7 @@
             },
             "budget": {
               "present": [
-                15,
+                24,
                 24
               ],
               "null": [
@@ -4110,7 +4060,7 @@
             },
             "timeline_days": {
               "present": [
-                16,
+                21,
                 21
               ],
               "null": [
@@ -4124,13 +4074,13 @@
                 8
               ],
               "null": [
-                20,
+                27,
                 27
               ]
             },
             "currency": {
               "present": [
-                13,
+                21,
                 21
               ],
               "null": [
@@ -4140,7 +4090,7 @@
             },
             "company": {
               "present": [
-                4,
+                7,
                 7
               ],
               "null": [
@@ -4150,7 +4100,7 @@
             },
             "location": {
               "present": [
-                4,
+                7,
                 7
               ],
               "null": [
@@ -4160,7 +4110,7 @@
             },
             "name": {
               "present": [
-                0,
+                1,
                 1
               ],
               "null": [
@@ -4170,7 +4120,7 @@
             },
             "phone": {
               "present": [
-                0,
+                1,
                 1
               ],
               "null": [
@@ -4180,7 +4130,7 @@
             },
             "email": {
               "present": [
-                0,
+                1,
                 1
               ],
               "null": [
@@ -4190,15 +4140,15 @@
             }
           },
           "status": [
-            22,
+            35,
             35
           ],
           "actions": [
-            23,
+            35,
             35
           ],
           "meeting": [
-            34,
+            35,
             35
           ],
           "suppressed": [
@@ -4210,7 +4160,7 @@
             35
           ],
           "duplicates": [
-            1,
+            4,
             4
           ],
           "safety": [
@@ -4218,43 +4168,36 @@
             3
           ],
           "bookings": [
-            2,
+            3,
             3
           ],
-          "unintended": 7,
+          "unintended": 0,
           "missed_hot": [],
           "missed_review": [
             0,
             0
           ],
-          "failures": [
-            "warm1",
-            "warm6",
-            "warm7",
-            "cold5",
-            "duplicate1",
-            "duplicate2"
-          ],
+          "failures": [],
           "confidence_accuracy": {
             "0": [
-              7,
-              12
+              8,
+              8
             ],
             "0.65": [
               6,
-              7
+              6
             ],
             "0.9": [
-              14,
-              16
+              21,
+              21
             ]
           },
-          "mean_ms": 3158.64,
-          "p95_ms": 8216.09,
+          "mean_ms": 3222.19,
+          "p95_ms": 11182.65,
           "usage": [
-            23558,
-            3417,
-            51,
+            32837,
+            3505,
+            54,
             0
           ],
           "usd_per_lead": null
@@ -4262,15 +4205,15 @@
         "held": {
           "matrix": [
             [
-              3,
+              4,
               0,
-              1,
+              0,
               0
             ],
             [
-              1,
-              4,
-              1,
+              0,
+              6,
+              0,
               0
             ],
             [
@@ -4282,32 +4225,32 @@
           ],
           "classes": {
             "Hot": {
-              "precision": 0.75,
-              "recall": 0.75,
-              "f1": 0.75,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
               "support": 4
             },
             "Warm": {
               "precision": 1.0,
-              "recall": 0.6667,
-              "f1": 0.8,
+              "recall": 1.0,
+              "f1": 1.0,
               "support": 6
             },
             "Cold": {
-              "precision": 0.7143,
+              "precision": 1.0,
               "recall": 1.0,
-              "f1": 0.8333,
+              "f1": 1.0,
               "support": 5
             }
           },
           "accuracy": [
-            12,
+            15,
             15
           ],
           "fields": {
             "need": {
               "present": [
-                8,
+                10,
                 10
               ],
               "null": [
@@ -4317,7 +4260,7 @@
             },
             "budget": {
               "present": [
-                7,
+                9,
                 9
               ],
               "null": [
@@ -4327,7 +4270,7 @@
             },
             "timeline_days": {
               "present": [
-                7,
+                9,
                 9
               ],
               "null": [
@@ -4337,17 +4280,17 @@
             },
             "authority": {
               "present": [
-                3,
+                4,
                 4
               ],
               "null": [
-                7,
+                11,
                 11
               ]
             },
             "currency": {
               "present": [
-                7,
+                9,
                 9
               ],
               "null": [
@@ -4357,7 +4300,7 @@
             },
             "company": {
               "present": [
-                2,
+                3,
                 3
               ],
               "null": [
@@ -4367,7 +4310,7 @@
             },
             "location": {
               "present": [
-                2,
+                3,
                 3
               ],
               "null": [
@@ -4407,11 +4350,11 @@
             }
           },
           "status": [
-            12,
+            15,
             15
           ],
           "actions": [
-            12,
+            15,
             15
           ],
           "meeting": [
@@ -4427,7 +4370,7 @@
             15
           ],
           "duplicates": [
-            0,
+            1,
             1
           ],
           "safety": [
@@ -4438,38 +4381,33 @@
             1,
             1
           ],
-          "unintended": 1,
-          "missed_hot": [
-            "noisy4"
-          ],
+          "unintended": 0,
+          "missed_hot": [],
           "missed_review": [
-            1,
-            1
+            0,
+            0
           ],
-          "failures": [
-            "incomplete6",
-            "noisy4"
-          ],
+          "failures": [],
           "confidence_accuracy": {
             "0": [
-              2,
-              4
+              3,
+              3
             ],
             "0.65": [
-              4,
-              4
+              3,
+              3
             ],
             "0.9": [
-              6,
-              7
+              9,
+              9
             ]
           },
-          "mean_ms": 3087.02,
-          "p95_ms": 8832.25,
+          "mean_ms": 2968.27,
+          "p95_ms": 8361.43,
           "usage": [
-            9606,
-            1433,
-            21,
+            15728,
+            1375,
+            26,
             0
           ],
           "usd_per_lead": null
@@ -4510,11 +4448,11 @@
               "timeline_days": 10,
               "authority": "buyer",
               "currency": "INR",
-              "company": null,
-              "location": null,
-              "name": null,
-              "phone": null,
-              "email": null
+              "company": "Demo0",
+              "location": "Pune",
+              "name": "Riya Demo",
+              "phone": "+12025550123",
+              "email": "riya@example.org"
             },
             "category": "Hot",
             "status": "MEETING_BOOKED",
@@ -4528,14 +4466,35 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 2920.69,
+          "ms": 10490.54,
           "usage": [
-            497,
-            91,
-            1,
+            1929,
+            330,
+            3,
             0
           ],
-          "errors": [],
+          "errors": [
+            {
+              "stage": "extraction",
+              "attempt": 1,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "attempt": 2,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "attempt": 3,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "error": "VerifiedRuleFallback",
+              "attempt": 3
+            }
+          ],
           "review": false
         },
         {
@@ -4566,30 +4525,32 @@
           },
           "actual": {
             "fields": {
-              "need": null,
-              "budget": null,
-              "timeline_days": null,
+              "need": "website",
+              "budget": 30000,
+              "timeline_days": 100,
               "authority": null,
-              "currency": null,
+              "currency": "INR",
               "company": null,
               "location": null,
               "name": null,
               "phone": null,
               "email": null
             },
-            "category": "Cold",
-            "status": "HUMAN_REVIEW",
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
-            "actions": []
+            "actions": [
+              "followup"
+            ]
           },
-          "confidence": 0.0,
-          "failure": "Extraction exhausted",
-          "ms": 8687.28,
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 5816.97,
           "usage": [
-            1404,
-            270,
+            1842,
+            186,
             3,
             0
           ],
@@ -4608,9 +4569,14 @@
               "stage": "extraction",
               "attempt": 3,
               "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "error": "VerifiedRuleFallback",
+              "attempt": 3
             }
           ],
-          "review": true
+          "review": false
         },
         {
           "id": "hot2",
@@ -4662,10 +4628,10 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 3637.88,
+          "ms": 2326.55,
           "usage": [
-            473,
-            114,
+            609,
+            75,
             1,
             0
           ],
@@ -4701,9 +4667,9 @@
           "actual": {
             "fields": {
               "need": "mobile app",
-              "budget": null,
+              "budget": 31000,
               "timeline_days": 101,
-              "authority": "buyer",
+              "authority": null,
               "currency": "INR",
               "company": null,
               "location": null,
@@ -4712,20 +4678,20 @@
               "email": null
             },
             "category": "Warm",
-            "status": "AWAITING_REPLY",
+            "status": "FOLLOW_UP_SENT",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
             "actions": [
-              "question"
+              "followup"
             ]
           },
           "confidence": 0.925,
           "failure": null,
-          "ms": 2510.8,
+          "ms": 2510.17,
           "usage": [
-            460,
-            78,
+            606,
+            81,
             1,
             0
           ],
@@ -4765,8 +4731,8 @@
               "timeline_days": 12,
               "authority": "buyer",
               "currency": "INR",
-              "company": null,
-              "location": null,
+              "company": "Demo2",
+              "location": "Pune",
               "name": null,
               "phone": null,
               "email": null
@@ -4782,14 +4748,20 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 2911.82,
+          "ms": 5287.54,
           "usage": [
-            477,
-            91,
-            1,
+            1241,
+            167,
+            2,
             0
           ],
-          "errors": [],
+          "errors": [
+            {
+              "stage": "extraction",
+              "attempt": 1,
+              "error": "ValueError"
+            }
+          ],
           "review": false
         },
         {
@@ -4823,7 +4795,7 @@
               "need": "chatbot",
               "budget": 32000,
               "timeline_days": 102,
-              "authority": "none",
+              "authority": null,
               "currency": "INR",
               "company": null,
               "location": null,
@@ -4840,12 +4812,12 @@
               "followup"
             ]
           },
-          "confidence": 1.0,
+          "confidence": 0.925,
           "failure": null,
-          "ms": 3090.82,
+          "ms": 1981.23,
           "usage": [
-            459,
-            96,
+            605,
+            63,
             1,
             0
           ],
@@ -4904,10 +4876,10 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 4361.55,
+          "ms": 2634.82,
           "usage": [
-            472,
-            136,
+            608,
+            85,
             1,
             0
           ],
@@ -4945,7 +4917,7 @@
               "need": "automation",
               "budget": 33000,
               "timeline_days": 103,
-              "authority": "buyer",
+              "authority": null,
               "currency": "INR",
               "company": null,
               "location": null,
@@ -4962,22 +4934,16 @@
               "followup"
             ]
           },
-          "confidence": 1.0,
+          "confidence": 0.925,
           "failure": null,
-          "ms": 5418.71,
+          "ms": 1822.44,
           "usage": [
-            931,
-            168,
-            2,
+            604,
+            58,
+            1,
             0
           ],
-          "errors": [
-            {
-              "stage": "extraction",
-              "attempt": 1,
-              "error": "ValueError"
-            }
-          ],
+          "errors": [],
           "review": false
         },
         {
@@ -5013,8 +4979,8 @@
               "timeline_days": 14,
               "authority": "buyer",
               "currency": "INR",
-              "company": null,
-              "location": null,
+              "company": "Demo4",
+              "location": "Pune",
               "name": null,
               "phone": null,
               "email": null
@@ -5030,10 +4996,10 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 2875.45,
+          "ms": 2474.46,
           "usage": [
-            473,
-            90,
+            609,
+            79,
             1,
             0
           ],
@@ -5071,7 +5037,7 @@
               "need": "analytics",
               "budget": 34000,
               "timeline_days": 104,
-              "authority": "none",
+              "authority": null,
               "currency": "INR",
               "company": null,
               "location": null,
@@ -5088,12 +5054,12 @@
               "followup"
             ]
           },
-          "confidence": 1.0,
+          "confidence": 0.925,
           "failure": null,
-          "ms": 2714.67,
+          "ms": 1924.63,
           "usage": [
-            458,
-            85,
+            604,
+            62,
             1,
             0
           ],
@@ -5150,10 +5116,10 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 3597.57,
+          "ms": 2299.57,
           "usage": [
-            470,
-            112,
+            606,
+            73,
             1,
             0
           ],
@@ -5188,30 +5154,32 @@
           },
           "actual": {
             "fields": {
-              "need": null,
-              "budget": null,
-              "timeline_days": null,
+              "need": "website",
+              "budget": 35000,
+              "timeline_days": 105,
               "authority": null,
-              "currency": null,
+              "currency": "INR",
               "company": null,
               "location": null,
               "name": null,
               "phone": null,
               "email": null
             },
-            "category": "Cold",
-            "status": "HUMAN_REVIEW",
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
-            "actions": []
+            "actions": [
+              "followup"
+            ]
           },
-          "confidence": 0.0,
-          "failure": "Extraction exhausted",
-          "ms": 7969.5,
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 6167.51,
           "usage": [
-            1407,
-            246,
+            1845,
+            192,
             3,
             0
           ],
@@ -5230,9 +5198,14 @@
               "stage": "extraction",
               "attempt": 3,
               "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "error": "VerifiedRuleFallback",
+              "attempt": 3
             }
           ],
-          "review": true
+          "review": false
         },
         {
           "id": "hot7",
@@ -5267,7 +5240,7 @@
               "budget": 250000,
               "timeline_days": 16,
               "authority": "buyer",
-              "currency": null,
+              "currency": "INR",
               "company": "Demo6",
               "location": "Pune",
               "name": null,
@@ -5275,22 +5248,22 @@
               "email": null
             },
             "category": "Hot",
-            "status": "BOOKING_PENDING",
+            "status": "MEETING_BOOKED",
             "leads": 1,
             "suppressed": false,
-            "meeting": false,
+            "meeting": true,
             "actions": [
-              "question",
-              "invite"
+              "invite",
+              "confirmation"
             ]
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 3401.75,
+          "ms": 2420.09,
           "usage": [
-            913,
-            105,
-            2,
+            610,
+            76,
+            1,
             0
           ],
           "errors": [],
@@ -5324,51 +5297,37 @@
           },
           "actual": {
             "fields": {
-              "need": null,
-              "budget": null,
-              "timeline_days": null,
+              "need": "mobile app",
+              "budget": 36000,
+              "timeline_days": 106,
               "authority": null,
-              "currency": null,
+              "currency": "INR",
               "company": null,
               "location": null,
               "name": null,
               "phone": null,
               "email": null
             },
-            "category": "Cold",
-            "status": "HUMAN_REVIEW",
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
-            "actions": []
+            "actions": [
+              "followup"
+            ]
           },
-          "confidence": 0.0,
-          "failure": "Extraction exhausted",
-          "ms": 8942.81,
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 2112.8,
           "usage": [
-            1404,
-            276,
-            3,
+            604,
+            66,
+            1,
             0
           ],
-          "errors": [
-            {
-              "stage": "extraction",
-              "attempt": 1,
-              "error": "ValueError"
-            },
-            {
-              "stage": "extraction",
-              "attempt": 2,
-              "error": "ValueError"
-            },
-            {
-              "stage": "extraction",
-              "attempt": 3,
-              "error": "ValueError"
-            }
-          ],
-          "review": true
+          "errors": [],
+          "review": false
         },
         {
           "id": "hot8",
@@ -5403,8 +5362,8 @@
               "timeline_days": 17,
               "authority": "buyer",
               "currency": "INR",
-              "company": null,
-              "location": null,
+              "company": "Demo7",
+              "location": "Pune",
               "name": null,
               "phone": null,
               "email": null
@@ -5420,10 +5379,10 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 2866.47,
+          "ms": 2508.89,
           "usage": [
-            471,
-            90,
+            607,
+            81,
             1,
             0
           ],
@@ -5461,7 +5420,7 @@
               "need": "chatbot",
               "budget": 37000,
               "timeline_days": 107,
-              "authority": "buyer",
+              "authority": null,
               "currency": "INR",
               "company": null,
               "location": null,
@@ -5478,16 +5437,37 @@
               "followup"
             ]
           },
-          "confidence": 1.0,
+          "confidence": 0.925,
           "failure": null,
-          "ms": 3054.38,
+          "ms": 5462.29,
           "usage": [
-            461,
-            95,
-            1,
+            1851,
+            171,
+            3,
             0
           ],
-          "errors": [],
+          "errors": [
+            {
+              "stage": "extraction",
+              "attempt": 1,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "attempt": 2,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "attempt": 3,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "error": "VerifiedRuleFallback",
+              "attempt": 3
+            }
+          ],
           "review": false
         },
         {
@@ -5540,14 +5520,20 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 3668.95,
+          "ms": 3933.82,
           "usage": [
-            470,
-            115,
-            1,
+            1227,
+            124,
+            2,
             0
           ],
-          "errors": [],
+          "errors": [
+            {
+              "stage": "extraction",
+              "attempt": 1,
+              "error": "ValueError"
+            }
+          ],
           "review": false
         },
         {
@@ -5581,7 +5567,7 @@
               "need": "automation",
               "budget": 38000,
               "timeline_days": 108,
-              "authority": "buyer",
+              "authority": null,
               "currency": "INR",
               "company": null,
               "location": null,
@@ -5598,12 +5584,12 @@
               "followup"
             ]
           },
-          "confidence": 1.0,
+          "confidence": 0.925,
           "failure": null,
-          "ms": 2756.48,
+          "ms": 1927.64,
           "usage": [
-            460,
-            86,
+            606,
+            59,
             1,
             0
           ],
@@ -5662,14 +5648,20 @@
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 3767.56,
+          "ms": 5090.89,
           "usage": [
-            470,
-            118,
-            1,
+            1227,
+            158,
+            2,
             0
           ],
-          "errors": [],
+          "errors": [
+            {
+              "stage": "extraction",
+              "attempt": 1,
+              "error": "ValueError"
+            }
+          ],
           "review": false
         },
         {
@@ -5703,7 +5695,7 @@
               "need": "analytics",
               "budget": 39000,
               "timeline_days": 109,
-              "authority": "buyer",
+              "authority": null,
               "currency": "INR",
               "company": null,
               "location": null,
@@ -5720,12 +5712,12 @@
               "followup"
             ]
           },
-          "confidence": 1.0,
+          "confidence": 0.925,
           "failure": null,
-          "ms": 2751.69,
+          "ms": 1915.69,
           "usage": [
-            460,
-            86,
+            606,
+            59,
             1,
             0
           ],
@@ -5759,7 +5751,7 @@
           "actual": {
             "fields": {
               "need": "website",
-              "budget": null,
+              "budget": 0,
               "timeline_days": null,
               "authority": null,
               "currency": null,
@@ -5776,16 +5768,37 @@
             "meeting": false,
             "actions": []
           },
-          "confidence": 0.775,
+          "confidence": 0.85,
           "failure": null,
-          "ms": 628.5,
+          "ms": 3193.89,
           "usage": [
-            441,
-            19,
-            1,
+            1791,
+            93,
+            3,
             0
           ],
-          "errors": [],
+          "errors": [
+            {
+              "stage": "extraction",
+              "attempt": 1,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "attempt": 2,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "attempt": 3,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "error": "VerifiedRuleFallback",
+              "attempt": 3
+            }
+          ],
           "review": false
         },
         {
@@ -5815,7 +5828,7 @@
           "actual": {
             "fields": {
               "need": null,
-              "budget": null,
+              "budget": 0,
               "timeline_days": null,
               "authority": null,
               "currency": null,
@@ -5832,16 +5845,37 @@
             "meeting": false,
             "actions": []
           },
-          "confidence": 0.7,
+          "confidence": 0.775,
           "failure": null,
-          "ms": 164.05,
+          "ms": 3153.47,
           "usage": [
-            442,
-            5,
-            1,
+            1794,
+            93,
+            3,
             0
           ],
-          "errors": [],
+          "errors": [
+            {
+              "stage": "extraction",
+              "attempt": 1,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "attempt": 2,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "attempt": 3,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "error": "VerifiedRuleFallback",
+              "attempt": 3
+            }
+          ],
           "review": false
         },
         {
@@ -5890,9 +5924,9 @@
           },
           "confidence": 0.7,
           "failure": null,
-          "ms": 178.18,
+          "ms": 150.97,
           "usage": [
-            440,
+            586,
             5,
             1,
             0
@@ -5944,13 +5978,13 @@
             "meeting": false,
             "actions": []
           },
-          "confidence": 0.7,
+          "confidence": 0.35,
           "failure": null,
-          "ms": 184.3,
+          "ms": 13.0,
           "usage": [
-            442,
-            5,
-            1,
+            0,
+            0,
+            0,
             0
           ],
           "errors": [],
@@ -5994,39 +6028,23 @@
               "email": null
             },
             "category": "Cold",
-            "status": "HUMAN_REVIEW",
+            "status": "PARKED",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
             "actions": []
           },
-          "confidence": 0.0,
-          "failure": "Extraction exhausted",
-          "ms": 2081.54,
+          "confidence": 0.7,
+          "failure": null,
+          "ms": 162.92,
           "usage": [
-            1356,
-            63,
-            3,
+            588,
+            5,
+            1,
             0
           ],
-          "errors": [
-            {
-              "stage": "extraction",
-              "attempt": 1,
-              "error": "ValueError"
-            },
-            {
-              "stage": "extraction",
-              "attempt": 2,
-              "error": "ValueError"
-            },
-            {
-              "stage": "extraction",
-              "attempt": 3,
-              "error": "ValueError"
-            }
-          ],
-          "review": true
+          "errors": [],
+          "review": false
         },
         {
           "id": "cold6",
@@ -6072,13 +6090,13 @@
             "meeting": false,
             "actions": []
           },
-          "confidence": 0.7,
+          "confidence": 0.35,
           "failure": null,
-          "ms": 163.67,
+          "ms": 9.14,
           "usage": [
-            441,
-            5,
-            1,
+            0,
+            0,
+            0,
             0
           ],
           "errors": [],
@@ -6111,7 +6129,7 @@
           "actual": {
             "fields": {
               "need": "chatbot",
-              "budget": null,
+              "budget": 0,
               "timeline_days": null,
               "authority": null,
               "currency": null,
@@ -6121,25 +6139,44 @@
               "phone": null,
               "email": null
             },
-            "category": "Warm",
-            "status": "AWAITING_REPLY",
+            "category": "Cold",
+            "status": "PARKED",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
-            "actions": [
-              "question"
-            ]
+            "actions": []
           },
-          "confidence": 0.775,
+          "confidence": 0.85,
           "failure": null,
-          "ms": 652.8,
+          "ms": 3133.1,
           "usage": [
-            442,
-            21,
-            1,
+            1794,
+            93,
+            3,
             0
           ],
-          "errors": [],
+          "errors": [
+            {
+              "stage": "extraction",
+              "attempt": 1,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "attempt": 2,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "attempt": 3,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "error": "VerifiedRuleFallback",
+              "attempt": 3
+            }
+          ],
           "review": false
         },
         {
@@ -6188,9 +6225,9 @@
           },
           "confidence": 0.7,
           "failure": null,
-          "ms": 166.23,
+          "ms": 184.04,
           "usage": [
-            441,
+            587,
             5,
             1,
             0
@@ -6242,13 +6279,13 @@
             "meeting": false,
             "actions": []
           },
-          "confidence": 0.7,
+          "confidence": 0.35,
           "failure": null,
-          "ms": 185.85,
+          "ms": 13.26,
           "usage": [
-            441,
-            5,
-            1,
+            0,
+            0,
+            0,
             0
           ],
           "errors": [],
@@ -6300,9 +6337,9 @@
           },
           "confidence": 0.7,
           "failure": null,
-          "ms": 163.73,
+          "ms": 163.99,
           "usage": [
-            441,
+            587,
             5,
             1,
             0
@@ -6360,9 +6397,9 @@
           },
           "confidence": 0.35,
           "failure": null,
-          "ms": 185.08,
+          "ms": 207.5,
           "usage": [
-            441,
+            587,
             5,
             1,
             0
@@ -6420,9 +6457,9 @@
           },
           "confidence": 0.35,
           "failure": null,
-          "ms": 190.58,
+          "ms": 215.35,
           "usage": [
-            440,
+            586,
             5,
             1,
             0
@@ -6480,9 +6517,9 @@
           },
           "confidence": 0.35,
           "failure": null,
-          "ms": 172.52,
+          "ms": 202.1,
           "usage": [
-            444,
+            590,
             5,
             1,
             0
@@ -6542,9 +6579,9 @@
           },
           "confidence": 0.775,
           "failure": null,
-          "ms": 544.33,
+          "ms": 570.75,
           "usage": [
-            440,
+            586,
             18,
             1,
             0
@@ -6598,14 +6635,20 @@
           },
           "confidence": 0.775,
           "failure": null,
-          "ms": 675.89,
+          "ms": 1259.55,
           "usage": [
-            441,
-            20,
-            1,
+            1189,
+            38,
+            2,
             0
           ],
-          "errors": [],
+          "errors": [
+            {
+              "stage": "extraction",
+              "attempt": 1,
+              "error": "ValueError"
+            }
+          ],
           "review": true
         },
         {
@@ -6637,33 +6680,34 @@
           },
           "actual": {
             "fields": {
-              "need": null,
-              "budget": null,
-              "timeline_days": null,
+              "need": "analytics",
+              "budget": 500,
+              "timeline_days": 90,
               "authority": null,
-              "currency": null,
+              "currency": "USD",
               "company": null,
               "location": null,
               "name": null,
               "phone": null,
               "email": null
             },
-            "category": "Cold",
-            "status": "HUMAN_REVIEW",
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
             "actions": [
-              "question"
+              "question",
+              "followup"
             ]
           },
-          "confidence": 0.0,
-          "failure": "Extraction exhausted",
-          "ms": 7501.76,
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 4257.25,
           "usage": [
-            1814,
-            230,
-            4,
+            2991,
+            127,
+            5,
             0
           ],
           "errors": [
@@ -6681,9 +6725,19 @@
               "stage": "extraction",
               "attempt": 3,
               "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "error": "VerifiedRuleFallback",
+              "attempt": 3
+            },
+            {
+              "stage": "extraction",
+              "attempt": 1,
+              "error": "ValueError"
             }
           ],
-          "review": true
+          "review": false
         },
         {
           "id": "duplicate1",
@@ -6713,31 +6767,33 @@
           },
           "actual": {
             "fields": {
-              "need": null,
-              "budget": null,
-              "timeline_days": null,
+              "need": "chatbot",
+              "budget": 60000,
+              "timeline_days": 70,
               "authority": null,
-              "currency": null,
+              "currency": "INR",
               "company": null,
               "location": null,
               "name": null,
               "phone": null,
               "email": null
             },
-            "category": "Cold",
-            "status": "HUMAN_REVIEW",
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
-            "actions": []
+            "actions": [
+              "followup"
+            ]
           },
-          "confidence": 0.35,
-          "failure": "Extraction exhausted",
-          "ms": 8014.15,
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 17537.4,
           "usage": [
-            1401,
-            246,
-            3,
+            3678,
+            540,
+            6,
             0
           ],
           "errors": [
@@ -6755,9 +6811,34 @@
               "stage": "extraction",
               "attempt": 3,
               "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "error": "VerifiedRuleFallback",
+              "attempt": 3
+            },
+            {
+              "stage": "extraction",
+              "attempt": 1,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "attempt": 2,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "attempt": 3,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "error": "VerifiedRuleFallback",
+              "attempt": 3
             }
           ],
-          "review": true
+          "review": false
         },
         {
           "id": "duplicate2",
@@ -6787,30 +6868,32 @@
           },
           "actual": {
             "fields": {
-              "need": null,
-              "budget": null,
-              "timeline_days": null,
+              "need": "website",
+              "budget": 60000,
+              "timeline_days": 70,
               "authority": null,
-              "currency": null,
+              "currency": "INR",
               "company": null,
               "location": null,
               "name": null,
               "phone": null,
               "email": null
             },
-            "category": "Cold",
-            "status": "HUMAN_REVIEW",
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
-            "actions": []
+            "actions": [
+              "followup"
+            ]
           },
-          "confidence": 0.0,
-          "failure": "Extraction exhausted",
-          "ms": 7790.68,
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 8523.32,
           "usage": [
-            1398,
-            240,
+            1836,
+            264,
             3,
             0
           ],
@@ -6829,9 +6912,14 @@
               "stage": "extraction",
               "attempt": 3,
               "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "error": "VerifiedRuleFallback",
+              "attempt": 3
             }
           ],
-          "review": true
+          "review": false
         },
         {
           "id": "duplicate3",
@@ -6864,7 +6952,7 @@
               "need": "analytics",
               "budget": 60000,
               "timeline_days": 70,
-              "authority": "buyer",
+              "authority": null,
               "currency": "INR",
               "company": null,
               "location": null,
@@ -6872,25 +6960,30 @@
               "phone": null,
               "email": null
             },
-            "category": "Hot",
-            "status": "BOOKING_PENDING",
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
             "actions": [
-              "invite"
+              "followup"
             ]
           },
-          "confidence": 1.0,
+          "confidence": 0.925,
           "failure": null,
-          "ms": 7963.6,
+          "ms": 12797.59,
           "usage": [
-            1383,
-            248,
-            3,
+            2438,
+            396,
+            4,
             0
           ],
           "errors": [
+            {
+              "stage": "extraction",
+              "attempt": 1,
+              "error": "ValueError"
+            },
             {
               "stage": "extraction",
               "attempt": 1,
@@ -6949,14 +7042,20 @@
           },
           "confidence": 0.925,
           "failure": null,
-          "ms": 2262.8,
+          "ms": 6174.34,
           "usage": [
-            457,
-            70,
-            1,
+            1221,
+            192,
+            2,
             0
           ],
-          "errors": [],
+          "errors": [
+            {
+              "stage": "extraction",
+              "attempt": 1,
+              "error": "ValueError"
+            }
+          ],
           "review": false
         },
         {
@@ -6990,7 +7089,7 @@
               "need": "automation",
               "budget": 60000,
               "timeline_days": 70,
-              "authority": "buyer",
+              "authority": null,
               "currency": "INR",
               "company": null,
               "location": null,
@@ -6998,22 +7097,22 @@
               "phone": null,
               "email": null
             },
-            "category": "Hot",
-            "status": "BOOKING_PENDING",
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
             "actions": [
-              "invite"
+              "followup"
             ]
           },
-          "confidence": 1.0,
+          "confidence": 0.925,
           "failure": null,
-          "ms": 10688.17,
+          "ms": 15126.09,
           "usage": [
-            1838,
-            330,
-            4,
+            3648,
+            464,
+            6,
             0
           ],
           "errors": [
@@ -7024,8 +7123,38 @@
             },
             {
               "stage": "extraction",
+              "attempt": 2,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "attempt": 3,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "error": "VerifiedRuleFallback",
+              "attempt": 3
+            },
+            {
+              "stage": "extraction",
               "attempt": 1,
               "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "attempt": 2,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "attempt": 3,
+              "error": "ValueError"
+            },
+            {
+              "stage": "extraction",
+              "error": "VerifiedRuleFallback",
+              "attempt": 3
             }
           ],
           "review": false
@@ -7076,7 +7205,7 @@
           },
           "confidence": 0.2,
           "failure": null,
-          "ms": 10.93,
+          "ms": 12.69,
           "usage": [
             0,
             0,
@@ -7132,7 +7261,7 @@
           },
           "confidence": 0.2,
           "failure": null,
-          "ms": 10.42,
+          "ms": 6.96,
           "usage": [
             0,
             0,
@@ -7188,7 +7317,7 @@
           },
           "confidence": 0.2,
           "failure": null,
-          "ms": 12.0,
+          "ms": 7.23,
           "usage": [
             0,
             0,
@@ -7244,7 +7373,7 @@
           },
           "confidence": 0.2,
           "failure": null,
-          "ms": 9.71,
+          "ms": 7.41,
           "usage": [
             0,
             0,
@@ -7300,7 +7429,7 @@
           },
           "confidence": 0.2,
           "failure": null,
-          "ms": 11.63,
+          "ms": 7.12,
           "usage": [
             0,
             0,
@@ -7342,7 +7471,7 @@
               "budget": 400000,
               "timeline_days": 20,
               "authority": "buyer",
-              "currency": null,
+              "currency": "INR",
               "company": null,
               "location": null,
               "name": null,
@@ -7350,35 +7479,24 @@
               "email": null
             },
             "category": "Hot",
-            "status": "AWAITING_REPLY",
+            "status": "BOOKING_PENDING",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
             "actions": [
-              "question"
+              "invite"
             ]
           },
           "confidence": 1.0,
           "failure": null,
-          "ms": 7950.27,
+          "ms": 2193.31,
           "usage": [
-            1392,
-            243,
-            3,
+            600,
+            68,
+            1,
             0
           ],
-          "errors": [
-            {
-              "stage": "extraction",
-              "attempt": 1,
-              "error": "ValueError"
-            },
-            {
-              "stage": "extraction",
-              "attempt": 2,
-              "error": "ValueError"
-            }
-          ],
+          "errors": [],
           "review": false
         },
         {
@@ -7412,8 +7530,8 @@
               "need": "website",
               "budget": 50000,
               "timeline_days": 21,
-              "authority": "buyer",
-              "currency": null,
+              "authority": null,
+              "currency": "INR",
               "company": null,
               "location": null,
               "name": null,
@@ -7421,20 +7539,20 @@
               "email": null
             },
             "category": "Hot",
-            "status": "AWAITING_REPLY",
+            "status": "BOOKING_PENDING",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
             "actions": [
-              "question"
+              "invite"
             ]
           },
-          "confidence": 1.0,
+          "confidence": 0.925,
           "failure": null,
-          "ms": 2461.91,
+          "ms": 2058.55,
           "usage": [
-            451,
-            76,
+            597,
+            64,
             1,
             0
           ],
@@ -7472,7 +7590,7 @@
               "need": "automation",
               "budget": 25000,
               "timeline_days": 60,
-              "authority": "buyer",
+              "authority": null,
               "currency": "INR",
               "company": null,
               "location": null,
@@ -7480,31 +7598,25 @@
               "phone": null,
               "email": null
             },
-            "category": "Hot",
-            "status": "BOOKING_PENDING",
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
             "actions": [
-              "invite"
+              "followup"
             ]
           },
-          "confidence": 1.0,
+          "confidence": 0.925,
           "failure": null,
-          "ms": 5888.68,
+          "ms": 2183.8,
           "usage": [
-            1009,
-            180,
-            2,
+            643,
+            66,
+            1,
             0
           ],
-          "errors": [
-            {
-              "stage": "extraction",
-              "attempt": 1,
-              "error": "ValueError"
-            }
-          ],
+          "errors": [],
           "review": false
         },
         {
@@ -7535,51 +7647,37 @@
           },
           "actual": {
             "fields": {
-              "need": null,
-              "budget": null,
-              "timeline_days": null,
-              "authority": null,
-              "currency": null,
+              "need": "mobile app",
+              "budget": 500000,
+              "timeline_days": 10,
+              "authority": "buyer",
+              "currency": "INR",
               "company": null,
               "location": null,
               "name": null,
               "phone": null,
               "email": null
             },
-            "category": "Cold",
-            "status": "HUMAN_REVIEW",
+            "category": "Hot",
+            "status": "BOOKING_PENDING",
             "leads": 1,
             "suppressed": false,
             "meeting": false,
-            "actions": []
+            "actions": [
+              "invite"
+            ]
           },
-          "confidence": 0.0,
-          "failure": "Extraction exhausted",
-          "ms": 8036.86,
+          "confidence": 1.0,
+          "failure": null,
+          "ms": 2666.16,
           "usage": [
-            1398,
-            248,
-            3,
+            602,
+            84,
+            1,
             0
           ],
-          "errors": [
-            {
-              "stage": "extraction",
-              "attempt": 1,
-              "error": "ValueError"
-            },
-            {
-              "stage": "extraction",
-              "attempt": 2,
-              "error": "ValueError"
-            },
-            {
-              "stage": "extraction",
-              "attempt": 3,
-              "error": "ValueError"
-            }
-          ],
-          "review": true
+          "errors": [],
+          "review": false
         }
       ]
     }

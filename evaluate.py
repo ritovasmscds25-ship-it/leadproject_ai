@@ -171,13 +171,15 @@ def report(data):
     ]
     if "ollama-v1" in data["variants"]:
         lines[1] = (
-            "Qwen 2.5 3B via local Ollama. Each prompt runs the same 50 synthetic scenarios "
+            "Qwen 2.5 3B via local Ollama with deterministic rules and evidence checks. Scores measure the combined system. Each prompt runs the same 50 synthetic scenarios "
             "with fresh SQLite databases, a fixed clock and simulated delivery. No exclusions. "
             "Timing includes retries and excludes startup and simulated waits. External API fees "
             "are zero. Electricity and hardware costs are unmeasured."
         )
     more = []
     for v, d in data["variants"].items():
+        fallback_ids = [r["id"] for r in d["rows"] if any(e.get("error") == "VerifiedRuleFallback" for e in r["errors"])]
+        more.append(f"\n{v} revision {d['prompt_revision']}. Rule fallbacks after retries ({len(fallback_ids)} scenarios) {fallback_ids}\n")
         for split, m in d["metrics"].items():
             h = m["classes"]["Hot"]
             lines.append(
@@ -294,7 +296,7 @@ def main():
             for s in ("all", "dev", "held")
         }
         data["variants"][v] = dict(
-            model=Provider(v).model, temperature=0, metrics=ms, rows=rows
+            model=Provider(v).model, prompt_revision=Provider(v).revision, temperature=0, metrics=ms, rows=rows
         )
         (out / "results.json").write_text(
             json.dumps(data, indent=2, ensure_ascii=False), encoding="utf8"
