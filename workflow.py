@@ -390,7 +390,7 @@ class Engine:
                     connect_args={"check_same_thread": False},
                 )
                 if url == "sqlite://"
-                else dict(poolclass=db.pool.NullPool, connect_args={"prepare_threshold": None})
+                else dict(poolclass=db.pool.NullPool, connect_args={"prepare_threshold": None, "connect_timeout": 5})
                 if url.startswith("postgresql+psycopg:")
                 else {}
             ),

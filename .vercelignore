@@ -1,4 +1,14 @@
 .venv/
+.next/
+node_modules/
+.github/
+.pytest_cache/
+.ruff_cache/
+*.sqlite*
+*.log
+.streamlit/
+playwright-report/
+test-results/
 *.db*
 private/
 audit/

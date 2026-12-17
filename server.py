@@ -34,11 +34,15 @@ def matches(actual, expected):
     return secrets.compare_digest(actual.encode(), expected.encode())
 
 
+class AuthUnavailable(Exception):
+    pass
+
+
 async def supabase(path, **kwargs):
     url = os.getenv("SUPABASE_URL", "").rstrip("/")
     key = os.getenv("SUPABASE_PUBLISHABLE_KEY")
     if not url.startswith("https://") or not key:
-        return {}
+        raise AuthUnavailable()
     headers = {"apikey": key, **kwargs.pop("headers", {})}
     try:
         async with httpx.AsyncClient(timeout=8, trust_env=False) as client:
@@ -48,14 +52,20 @@ async def supabase(path, **kwargs):
                 headers=headers,
                 **kwargs,
             )
-            return result.json() if result.is_success else {}
+            if result.status_code in (400, 401, 403, 422):
+                return {}
+            result.raise_for_status()
+            data = result.json()
+            if not isinstance(data, dict):
+                raise AuthUnavailable()
+            return data
     except (httpx.HTTPError, ValueError):
-        return {}
+        raise AuthUnavailable() from None
 
 
 def staff(user):
-    allowed = os.getenv("PILOT_STAFF_IDS", "").replace(" ", "").split(",")
-    return bool(user.get("id") and user["id"] in allowed)
+    allowed = {v.strip().lower() for v in os.getenv("PILOT_STAFF_IDS", "").split(",")}
+    return bool(user.get("id") and user["id"].lower() in allowed)
 
 
 async def authorized(request):
@@ -73,6 +83,20 @@ async def authorized(request):
 
 @app.middleware("http")
 async def authorize(request, call_next):
+    try:
+        response = await dispatch(request, call_next)
+    except AuthUnavailable:
+        response = JSONResponse({"detail": "Authentication service unavailable"}, 503)
+    response.headers["Cache-Control"] = "private, no-store"
+    return response
+
+
+@app.exception_handler(AuthUnavailable)
+async def auth_failed(request, exc):
+    return JSONResponse({"detail": "Authentication service unavailable"}, 503)
+
+
+async def dispatch(request, call_next):
     # One Vercel Python function. Dispatch only to the FastAPI router.
     path = request.url.path
     if path in ("/api/pilot", "/api/pilot.py"):
@@ -94,9 +118,7 @@ async def authorize(request, call_next):
         return JSONResponse({"detail": "Invalid request"}, 403)
     elif path not in ("/login", "/logout") and not await authorized(request):
         return JSONResponse({"detail": "Sign in required"}, 401)
-    response = await call_next(request)
-    response.headers["Cache-Control"] = "private, no-store"
-    return response
+    return await call_next(request)
 
 
 class Login(BaseModel):

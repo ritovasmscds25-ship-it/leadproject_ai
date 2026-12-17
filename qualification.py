@@ -229,10 +229,10 @@ class Provider:
         else:
             raise ValueError("Missing key or invalid prompt")
         version = variant.removeprefix("ollama-")
-        self.prompt = Path(f"prompts/{version}.txt").read_text(encoding="utf8").strip()
-        self.prompt += "\n" + Path("prompts/scope.txt").read_text(encoding="utf8").strip()
+        self.prompt = (Path(__file__).parent / f"prompts/{version}.txt").read_text(encoding="utf8").strip()
+        self.prompt += "\n" + (Path(__file__).parent / "prompts/scope.txt").read_text(encoding="utf8").strip()
         if self.local:
-            self.prompt += "\n" + Path("prompts/local.txt").read_text(encoding="utf8").strip()
+            self.prompt += "\n" + (Path(__file__).parent / "prompts/local.txt").read_text(encoding="utf8").strip()
         self.revision = hashlib.sha256(self.prompt.encode()).hexdigest()[:16]
 
     def call_local(self, messages):
