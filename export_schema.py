@@ -15,6 +15,9 @@ Path("001_postgres.sql").write_text(
         ).strip()
         for t in meta.sorted_tables
     )
-    + ";\n",
+    + ";\n"
+    + "".join(f"ALTER TABLE {t.name} ENABLE ROW LEVEL SECURITY;\n"
+              f"REVOKE ALL ON TABLE {t.name} FROM anon, authenticated;\n"
+              for t in meta.sorted_tables),
     encoding="utf8",
 )

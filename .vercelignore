@@ -1,0 +1,17 @@
+.venv/
+*.db*
+private/
+audit/
+*.zip
+*.pdf
+*.mp4
+*.pem
+*.key
+.env*
+*.env
+data/
+secrets/
+live/
+test_*.py
+test_browser.mjs
+__pycache__/

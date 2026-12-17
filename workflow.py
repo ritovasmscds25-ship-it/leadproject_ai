@@ -4,6 +4,7 @@ import os
 os.environ["LANGSMITH_TRACING"] = "false"
 os.environ["LANGCHAIN_TRACING_V2"] = "false"
 import hashlib, re, time
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from uuid import uuid4
 from typing import TypedDict
@@ -389,15 +390,26 @@ class Engine:
                     connect_args={"check_same_thread": False},
                 )
                 if url == "sqlite://"
+                else dict(poolclass=db.pool.NullPool, connect_args={"prepare_threshold": None})
+                if url.startswith("postgresql+psycopg:")
                 else {}
             ),
         )
-        meta.create_all(self.db)
+        if self.db.dialect.name == "sqlite":
+            meta.create_all(self.db)
         self.lock = RLock()
         self.clock = clock
         self.provider = provider or Provider()
         self.flow = graph(self.provider)
         self.faults = {}
+
+    @contextmanager
+    def write(self):
+        with self.db.begin() as connection:
+            # A process-local lock cannot coordinate separate serverless instances.
+            if self.db.dialect.name == "postgresql":
+                connection.execute(db.text("SELECT pg_advisory_xact_lock(71028197)"))
+            yield connection
 
     def fault(self, k):
         if self.faults.get(k, 0) > 0:
@@ -406,6 +418,13 @@ class Engine:
 
     def now(self, c):
         return self.clock() + (get(c, system, "offset") or 0)
+
+    def detail(self, lead_id):
+        with self.lock, self.db.connect() as c:
+            lead = get(c, leads, lead_id)
+            if not lead:
+                raise KeyError(lead_id)
+            return lead
 
     def all(self):
         with self.lock, self.db.connect() as c:
@@ -423,7 +442,11 @@ class Engine:
             errors = []
             for i in range(3):
                 try:
-                    with self.db.begin() as c:
+                    with self.write() as c:
+                        if source == "timeout":
+                            current = get(c, leads, target)
+                            if not current or current["status"] != "AWAITING_REPLY" or str(current["version"]) != p["event_id"]:
+                                return
                         if existing := get(c, events, key):
                             existing["replays"] += 1
                             save(c, events, key, existing)
@@ -442,7 +465,7 @@ class Engine:
                         dict(stage="crm", attempt=i + 1, error=type(e).__name__)
                     )
                     if i == 2:
-                        with self.db.begin() as c:
+                        with self.write() as c:
                             save(c, system, key, dict(event=key, errors=errors))
                         raise
                     time.sleep(0.05 * 2**i)
@@ -611,7 +634,7 @@ class Engine:
         return lid
 
     def flush(self):
-        with self.lock, self.db.begin() as c:
+        with self.lock, self.write() as c:
             now = self.now(c)
             for l in rows(c, leads):
                 for a in l["outbox"]:
@@ -659,7 +682,7 @@ class Engine:
 
     def tick(self, hours=0):
         with self.lock:
-            with self.db.begin() as c:
+            with self.write() as c:
                 if hours:
                     save(
                         c,
@@ -680,7 +703,7 @@ class Engine:
             self.flush()
 
     def resolve(self, rid, p):
-        with self.lock, self.db.begin() as c:
+        with self.lock, self.write() as c:
             for l in rows(c, leads):
                 for r in l["reviews"]:
                     if r["id"] != rid or r["state"] == "resolved":

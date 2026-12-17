@@ -3,7 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
-import api
+import server as api
 from workflow import Engine, transition
 from qualification import Provider, score, category, review, validate, offline
 from evaluate import classification, run

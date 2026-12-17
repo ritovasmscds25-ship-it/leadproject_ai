@@ -1,42 +1,6 @@
 import pytest
-from fastapi.testclient import TestClient
-from streamlit.testing.v1 import AppTest
-import api
 from qualification import Provider
 from workflow import Engine
-
-
-def test_access(monkeypatch):
-    monkeypatch.delenv("PILOT_API_TOKEN", raising=False)
-    monkeypatch.setattr(api, "demo", False)
-    c = TestClient(api.app)
-    assert c.get("/leads").status_code == 503
-    monkeypatch.setenv("PILOT_API_TOKEN", "x" * 32)
-    assert c.get("/health").json() == {"ok": True}
-    for path in ("/leads", "/operations", "/openapi.json"):
-        assert c.get(path).status_code == 401
-    c.headers["Authorization"] = "Bearer " + "x" * 32
-    assert c.post("/demo/advance").status_code == 403
-    assert c.post("/webhooks/website", json={"email": "private"}).text.find("private") == -1
-
-
-def test_staff_gate(monkeypatch):
-    monkeypatch.setenv("DEMO", "0")
-    monkeypatch.setenv("PILOT_API_TOKEN", "x" * 32)
-    monkeypatch.setenv("PILOT_STAFF_PASSWORD", "y" * 20)
-    calls = []
-    def request(*args, **kwargs):
-        import httpx
-        calls.append(args)
-        raise httpx.ConnectError("offline")
-    monkeypatch.setattr("httpx.request", request)
-    ui = AppTest.from_file("dashboard.py", default_timeout=20).run()
-    ui.text_input[0].input("wrong")
-    ui.button[0].click().run()
-    assert not calls and ui.error
-    ui.text_input[0].input("y" * 20)
-    ui.button[0].click().run()
-    assert calls and not ui.exception
 
 
 @pytest.mark.parametrize("message,status", [

@@ -1,3 +1,8 @@
+node_modules/
+.next/
+.vercel/
+playwright-report/
+test-results/
 private/
 .env
 .env.*
@@ -21,5 +26,4 @@ audit/
 secrets/
 data/
 *.env
-!.env.example
 

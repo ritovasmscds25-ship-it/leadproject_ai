@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "regions": ["bom1"],
+  "functions": {
+    "api/pilot.py": {
+      "maxDuration": 120,
+      "includeFiles": "{prompts/*.txt,results/results.json,local/results.json}"
+    }
+  },
+  "crons": [{ "path": "/api/pilot", "schedule": "0 4 * * *" }]
+}
