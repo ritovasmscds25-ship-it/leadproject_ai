@@ -1,0 +1,50 @@
+name: Deployment checks
+on:
+  push:
+    branches: [vercel-deployment]
+  pull_request:
+    branches: [vercel-deployment]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: pilot_ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres -d pilot_ci"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      PILOT_CI_POSTGRES: "1"
+      BROWSER_CHANNEL: chrome
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - name: Apply schema to disposable database
+        env:
+          PGPASSWORD: ci
+        run: |
+          psql -h localhost -U postgres -d pilot_ci -v ON_ERROR_STOP=1 \
+            -c "CREATE ROLE anon; CREATE ROLE authenticated;" -f 001_postgres.sql
+      - run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements-dev.txt
+          .venv/bin/python -m pip check
+          .venv/bin/python -m pytest -q
+      - run: npm ci
+      - run: npm run build
+      - run: npm test

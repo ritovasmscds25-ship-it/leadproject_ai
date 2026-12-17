@@ -6,7 +6,7 @@ This branch runs the sales workspace in Next.js and FastAPI. The original Stream
 
 ## Windows PowerShell
 
-Use Node.js with npm, Python 3.13 and a fresh environment. Run from the repository root.
+Use Node.js 24.x with npm, Python 3.13 and a fresh environment. Run from the repository root.
 
 ~~~powershell
 py -3.13 -m venv .venv
@@ -41,6 +41,12 @@ The original assignment specified Streamlit, Plotly and pandas. This branch uses
 - SQLAlchemy stores versioned lead history and outbox items together. Event hashes prevent replays. Normalized trusted contacts associate new events with known leads. A unique slot key and PostgreSQL transaction lock serialize writers across instances. This is a small demonstration. Model retries can keep other writers waiting, and the workspace loads all records.
 - Python runs behind /api/pilot on Vercel. In development Next.js proxies that URL to port 8010. The hosted API uses Supabase Auth and PostgreSQL. A daily cron job replaces the local background loop. See [deployment](docs/deployment.md) for timing and limitations.
 - The default extractor runs offline. For hosted inference set PILOT_PROMPT=v1 or v2 with OPENAI_API_KEY and OPENAI_MODEL. This uses the existing OpenAI adapter and can incur charges. Use synthetic messages only. Ollama remains available for local comparisons with qwen2.5:3b.
+
+## Deployment checks
+
+The Vercel entry point requires the server variables listed in [the setup guide](docs/deployment.md). Run `python deployment.py` with these variables exported in a private shell to check their format and the bundled data files. The command reads the current environment only. It never contacts providers. Local development uses server:app and skips cloud configuration.
+
+The [Linux workflow](.github/workflows/deployment.yml) checks the schema in a temporary PostgreSQL 17 database, runs the Python suite, builds Next.js with Node 24 and runs Chrome tests. It contains no deployment step. Check its result separately from Vercel.
 
 ## Verification
 

@@ -1,0 +1,109 @@
+import os
+from pathlib import Path
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+
+import pytest
+from fastapi.testclient import TestClient
+import server
+from deployment import problems
+from workflow import Engine
+
+
+def settings():
+    return {
+        "VERCEL": "1",
+        "DATABASE_URL": "postgresql+psycopg://"
+        + "demo:example@localhost/test?sslmode=require",
+        "SUPABASE_URL": "https://example.supabase.co",
+        "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_example",
+        "PILOT_STAFF_IDS": "00000000-0000-4000-8000-000000000001",
+        "CRON_SECRET": "c" * 32,
+        "PILOT_PROMPT": "offline",
+    }
+
+
+def test_settings():
+    base = settings()
+    assert not problems(base)
+    for name, bad in {
+        "DATABASE_URL": base["DATABASE_URL"].split("?")[0],
+        "SUPABASE_URL": "http://example.com",
+        "SUPABASE_PUBLISHABLE_KEY": "sb_secret_example",
+        "PILOT_STAFF_IDS": "email@example.com",
+        "CRON_SECRET": "short",
+        "PILOT_PROMPT": "ollama-v1",
+    }.items():
+        assert problems({**base, name: bad}) == [name]
+    assert problems({**base, "PILOT_PROMPT": "v1"}) == ["OPENAI_API_KEY"]
+
+
+@pytest.mark.parametrize("configured", [True, False])
+def test_vercel_import(tmp_path, configured):
+    env = {
+        **os.environ,
+        **settings(),
+        "PYTHONPATH": str(Path(__file__).resolve().parent),
+    }
+    if not configured:
+        env.pop("DATABASE_URL")
+    # A fresh process catches import-time errors, wrong working directories and SQLite fallback.
+    program = """
+from fastapi.testclient import TestClient
+from api.pilot import app
+r = TestClient(app).get('/api/pilot?route=/workspace')
+assert 'no-store' in r.headers['cache-control']
+assert 'DATABASE_URL' not in r.text
+print(r.status_code)
+"""
+    result = subprocess.run(
+        [sys.executable, "-c", program],
+        env=env,
+        cwd=tmp_path,
+        text=True,
+        capture_output=True,
+        check=True,
+    )
+    assert result.stdout.strip() == ("401" if configured else "503")
+    assert not list(tmp_path.glob("*.db"))
+
+
+def test_auth_outage(monkeypatch):
+    async def down(*args, **kwargs):
+        raise server.AuthUnavailable()
+
+    monkeypatch.setattr(server, "hosted", True)
+    monkeypatch.setattr(server, "supabase", down)
+    client = TestClient(server.app, headers={"X-Pilot": "dashboard"})
+    assert client.post("/login", json={"password": "synthetic"}).status_code == 503
+    client.cookies.set(server.session_name, "synthetic")
+    assert client.get("/workspace").status_code == 503
+
+
+@pytest.mark.skipif(
+    os.getenv("PILOT_CI_POSTGRES") != "1", reason="Needs isolated CI PostgreSQL"
+)
+def test_postgres_race():
+    url = "postgresql+psycopg://" + "postgres:ci@127.0.0.1:5432/pilot_ci"
+    engines = [Engine(url), Engine(url)]
+    assert not engines[0].all()
+    ids = [
+        e.submit(
+            "instagram",
+            dict(
+                username=str(i),
+                event_id=str(i),
+                message="Founder needs website INR 5L in 3 weeks",
+            ),
+        )["lead_id"]
+        for i, e in enumerate(engines)
+    ]
+
+    def choose(i):
+        return engines[i].submit("reply", dict(event_id="pick", message="1"), ids[i])
+
+    with ThreadPoolExecutor(2) as pool:
+        list(pool.map(choose, range(2)))
+    assert sum(bool(l["meeting"]) for l in Engine(url).all()) == 1
+    assert all(choose(i)["replay"] for i in range(2))
