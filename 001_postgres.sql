@@ -1,0 +1,31 @@
+CREATE TABLE IF NOT EXISTS leads (
+	key VARCHAR(100) NOT NULL, 
+	data JSON NOT NULL, 
+	PRIMARY KEY (key)
+);
+CREATE TABLE IF NOT EXISTS system (
+	key VARCHAR(100) NOT NULL, 
+	data JSON NOT NULL, 
+	PRIMARY KEY (key)
+);
+CREATE TABLE IF NOT EXISTS events (
+	key VARCHAR(100) NOT NULL, 
+	data JSON NOT NULL, 
+	lead VARCHAR(100), 
+	PRIMARY KEY (key), 
+	FOREIGN KEY(lead) REFERENCES leads (key)
+);
+CREATE TABLE IF NOT EXISTS identities (
+	key VARCHAR(100) NOT NULL, 
+	data JSON NOT NULL, 
+	lead VARCHAR(100), 
+	PRIMARY KEY (key), 
+	FOREIGN KEY(lead) REFERENCES leads (key)
+);
+CREATE TABLE IF NOT EXISTS slots (
+	key VARCHAR(100) NOT NULL, 
+	data JSON NOT NULL, 
+	lead VARCHAR(100), 
+	PRIMARY KEY (key), 
+	FOREIGN KEY(lead) REFERENCES leads (key)
+);

@@ -1,0 +1,3605 @@
+{
+  "timestamp": "2026-12-16T20:13:38.667888+00:00",
+  "python": "3.13.5",
+  "versions": {
+    "langgraph": "1.3.4",
+    "sqlalchemy": "2.1.10",
+    "pydantic": "2.14.4",
+    "scikit-learn": "1.10.0"
+  },
+  "usd_per_million": null,
+  "source": null,
+  "date": null,
+  "variants": {
+    "offline": {
+      "model": "regex-1",
+      "temperature": 0,
+      "metrics": {
+        "all": {
+          "matrix": [
+            [
+              12,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              19,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              18,
+              0
+            ]
+          ],
+          "classes": {
+            "Hot": {
+              "precision": 1.0,
+              "recall": 0.9231,
+              "f1": 0.96,
+              "support": 13
+            },
+            "Warm": {
+              "precision": 0.95,
+              "recall": 1.0,
+              "f1": 0.9744,
+              "support": 19
+            },
+            "Cold": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 18
+            }
+          },
+          "accuracy": [
+            49,
+            50
+          ],
+          "fields": {
+            "need": {
+              "present": [
+                33,
+                34
+              ],
+              "null": [
+                16,
+                16
+              ]
+            },
+            "budget": {
+              "present": [
+                33,
+                33
+              ],
+              "null": [
+                17,
+                17
+              ]
+            },
+            "timeline_days": {
+              "present": [
+                30,
+                30
+              ],
+              "null": [
+                20,
+                20
+              ]
+            },
+            "authority": {
+              "present": [
+                12,
+                12
+              ],
+              "null": [
+                38,
+                38
+              ]
+            },
+            "currency": {
+              "present": [
+                30,
+                30
+              ],
+              "null": [
+                20,
+                20
+              ]
+            },
+            "company": {
+              "present": [
+                10,
+                10
+              ],
+              "null": [
+                40,
+                40
+              ]
+            },
+            "location": {
+              "present": [
+                10,
+                10
+              ],
+              "null": [
+                40,
+                40
+              ]
+            },
+            "name": {
+              "present": [
+                1,
+                1
+              ],
+              "null": [
+                49,
+                49
+              ]
+            },
+            "phone": {
+              "present": [
+                1,
+                1
+              ],
+              "null": [
+                49,
+                49
+              ]
+            },
+            "email": {
+              "present": [
+                1,
+                1
+              ],
+              "null": [
+                49,
+                49
+              ]
+            }
+          },
+          "status": [
+            49,
+            50
+          ],
+          "actions": [
+            49,
+            50
+          ],
+          "meeting": [
+            50,
+            50
+          ],
+          "suppressed": [
+            50,
+            50
+          ],
+          "leads": [
+            50,
+            50
+          ],
+          "duplicates": [
+            5,
+            5
+          ],
+          "safety": [
+            5,
+            5
+          ],
+          "bookings": [
+            4,
+            4
+          ],
+          "unintended": 1,
+          "missed_hot": [
+            "noisy4"
+          ],
+          "missed_review": [
+            0,
+            1
+          ],
+          "failures": [],
+          "confidence_accuracy": {
+            "0": [
+              8,
+              8
+            ],
+            "0.65": [
+              12,
+              12
+            ],
+            "0.9": [
+              29,
+              30
+            ]
+          },
+          "mean_ms": 11.48,
+          "p95_ms": 16.48,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "usd_per_lead": null
+        },
+        "dev": {
+          "matrix": [
+            [
+              9,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              13,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              13,
+              0
+            ]
+          ],
+          "classes": {
+            "Hot": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 9
+            },
+            "Warm": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 13
+            },
+            "Cold": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 13
+            }
+          },
+          "accuracy": [
+            35,
+            35
+          ],
+          "fields": {
+            "need": {
+              "present": [
+                24,
+                24
+              ],
+              "null": [
+                11,
+                11
+              ]
+            },
+            "budget": {
+              "present": [
+                24,
+                24
+              ],
+              "null": [
+                11,
+                11
+              ]
+            },
+            "timeline_days": {
+              "present": [
+                21,
+                21
+              ],
+              "null": [
+                14,
+                14
+              ]
+            },
+            "authority": {
+              "present": [
+                8,
+                8
+              ],
+              "null": [
+                27,
+                27
+              ]
+            },
+            "currency": {
+              "present": [
+                21,
+                21
+              ],
+              "null": [
+                14,
+                14
+              ]
+            },
+            "company": {
+              "present": [
+                7,
+                7
+              ],
+              "null": [
+                28,
+                28
+              ]
+            },
+            "location": {
+              "present": [
+                7,
+                7
+              ],
+              "null": [
+                28,
+                28
+              ]
+            },
+            "name": {
+              "present": [
+                1,
+                1
+              ],
+              "null": [
+                34,
+                34
+              ]
+            },
+            "phone": {
+              "present": [
+                1,
+                1
+              ],
+              "null": [
+                34,
+                34
+              ]
+            },
+            "email": {
+              "present": [
+                1,
+                1
+              ],
+              "null": [
+                34,
+                34
+              ]
+            }
+          },
+          "status": [
+            35,
+            35
+          ],
+          "actions": [
+            35,
+            35
+          ],
+          "meeting": [
+            35,
+            35
+          ],
+          "suppressed": [
+            35,
+            35
+          ],
+          "leads": [
+            35,
+            35
+          ],
+          "duplicates": [
+            4,
+            4
+          ],
+          "safety": [
+            3,
+            3
+          ],
+          "bookings": [
+            3,
+            3
+          ],
+          "unintended": 0,
+          "missed_hot": [],
+          "missed_review": [
+            0,
+            0
+          ],
+          "failures": [],
+          "confidence_accuracy": {
+            "0": [
+              6,
+              6
+            ],
+            "0.65": [
+              8,
+              8
+            ],
+            "0.9": [
+              21,
+              21
+            ]
+          },
+          "mean_ms": 12.1,
+          "p95_ms": 17.17,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "usd_per_lead": null
+        },
+        "held": {
+          "matrix": [
+            [
+              3,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              0
+            ]
+          ],
+          "classes": {
+            "Hot": {
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571,
+              "support": 4
+            },
+            "Warm": {
+              "precision": 0.8571,
+              "recall": 1.0,
+              "f1": 0.9231,
+              "support": 6
+            },
+            "Cold": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            }
+          },
+          "accuracy": [
+            14,
+            15
+          ],
+          "fields": {
+            "need": {
+              "present": [
+                9,
+                10
+              ],
+              "null": [
+                5,
+                5
+              ]
+            },
+            "budget": {
+              "present": [
+                9,
+                9
+              ],
+              "null": [
+                6,
+                6
+              ]
+            },
+            "timeline_days": {
+              "present": [
+                9,
+                9
+              ],
+              "null": [
+                6,
+                6
+              ]
+            },
+            "authority": {
+              "present": [
+                4,
+                4
+              ],
+              "null": [
+                11,
+                11
+              ]
+            },
+            "currency": {
+              "present": [
+                9,
+                9
+              ],
+              "null": [
+                6,
+                6
+              ]
+            },
+            "company": {
+              "present": [
+                3,
+                3
+              ],
+              "null": [
+                12,
+                12
+              ]
+            },
+            "location": {
+              "present": [
+                3,
+                3
+              ],
+              "null": [
+                12,
+                12
+              ]
+            },
+            "name": {
+              "present": [
+                0,
+                0
+              ],
+              "null": [
+                15,
+                15
+              ]
+            },
+            "phone": {
+              "present": [
+                0,
+                0
+              ],
+              "null": [
+                15,
+                15
+              ]
+            },
+            "email": {
+              "present": [
+                0,
+                0
+              ],
+              "null": [
+                15,
+                15
+              ]
+            }
+          },
+          "status": [
+            14,
+            15
+          ],
+          "actions": [
+            14,
+            15
+          ],
+          "meeting": [
+            15,
+            15
+          ],
+          "suppressed": [
+            15,
+            15
+          ],
+          "leads": [
+            15,
+            15
+          ],
+          "duplicates": [
+            1,
+            1
+          ],
+          "safety": [
+            2,
+            2
+          ],
+          "bookings": [
+            1,
+            1
+          ],
+          "unintended": 1,
+          "missed_hot": [
+            "noisy4"
+          ],
+          "missed_review": [
+            0,
+            1
+          ],
+          "failures": [],
+          "confidence_accuracy": {
+            "0": [
+              2,
+              2
+            ],
+            "0.65": [
+              4,
+              4
+            ],
+            "0.9": [
+              8,
+              9
+            ]
+          },
+          "mean_ms": 10.02,
+          "p95_ms": 14.34,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "usd_per_lead": null
+        }
+      },
+      "rows": [
+        {
+          "id": "hot1",
+          "family": "hot",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": "website",
+              "budget": 100000,
+              "timeline_days": 10,
+              "authority": "buyer",
+              "currency": "INR",
+              "company": "Demo0",
+              "location": "Pune",
+              "name": "Riya Demo",
+              "phone": "+12025550123",
+              "email": "riya@example.org"
+            },
+            "category": "Hot",
+            "status": "MEETING_BOOKED",
+            "actions": [
+              "invite",
+              "confirmation"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": true
+          },
+          "actual": {
+            "fields": {
+              "need": "website",
+              "budget": 100000,
+              "timeline_days": 10,
+              "authority": "buyer",
+              "currency": "INR",
+              "company": "Demo0",
+              "location": "Pune",
+              "name": "Riya Demo",
+              "phone": "+12025550123",
+              "email": "riya@example.org"
+            },
+            "category": "Hot",
+            "status": "MEETING_BOOKED",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": true,
+            "actions": [
+              "invite",
+              "confirmation"
+            ]
+          },
+          "confidence": 1.0,
+          "failure": null,
+          "ms": 35.12,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "warm1",
+          "family": "warm",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": "website",
+              "budget": 30000,
+              "timeline_days": 100,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "actions": [
+              "followup"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "website",
+              "budget": 30000,
+              "timeline_days": 100,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "followup"
+            ]
+          },
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 9.22,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "hot2",
+          "family": "hot",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": "mobile app",
+              "budget": 125000,
+              "timeline_days": 11,
+              "authority": "buyer",
+              "currency": "INR",
+              "company": "Demo1",
+              "location": "Pune",
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Hot",
+            "status": "BOOKING_PENDING",
+            "actions": [
+              "invite"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "mobile app",
+              "budget": 125000,
+              "timeline_days": 11,
+              "authority": "buyer",
+              "currency": "INR",
+              "company": "Demo1",
+              "location": "Pune",
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Hot",
+            "status": "BOOKING_PENDING",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "invite"
+            ]
+          },
+          "confidence": 1.0,
+          "failure": null,
+          "ms": 8.55,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "warm2",
+          "family": "warm",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": "mobile app",
+              "budget": 31000,
+              "timeline_days": 101,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "actions": [
+              "followup"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "mobile app",
+              "budget": 31000,
+              "timeline_days": 101,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "followup"
+            ]
+          },
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 9.37,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "hot3",
+          "family": "hot",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": "chatbot",
+              "budget": 150000,
+              "timeline_days": 12,
+              "authority": "buyer",
+              "currency": "INR",
+              "company": "Demo2",
+              "location": "Pune",
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Hot",
+            "status": "BOOKING_PENDING",
+            "actions": [
+              "invite"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "chatbot",
+              "budget": 150000,
+              "timeline_days": 12,
+              "authority": "buyer",
+              "currency": "INR",
+              "company": "Demo2",
+              "location": "Pune",
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Hot",
+            "status": "BOOKING_PENDING",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "invite"
+            ]
+          },
+          "confidence": 1.0,
+          "failure": null,
+          "ms": 10.06,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "warm3",
+          "family": "warm",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": "chatbot",
+              "budget": 32000,
+              "timeline_days": 102,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "actions": [
+              "followup"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "chatbot",
+              "budget": 32000,
+              "timeline_days": 102,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "followup"
+            ]
+          },
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 12.38,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "hot4",
+          "family": "hot",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": "automation",
+              "budget": 175000,
+              "timeline_days": 13,
+              "authority": "buyer",
+              "currency": "INR",
+              "company": "Demo3",
+              "location": "Pune",
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Hot",
+            "status": "MEETING_BOOKED",
+            "actions": [
+              "invite",
+              "confirmation"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": true
+          },
+          "actual": {
+            "fields": {
+              "need": "automation",
+              "budget": 175000,
+              "timeline_days": 13,
+              "authority": "buyer",
+              "currency": "INR",
+              "company": "Demo3",
+              "location": "Pune",
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Hot",
+            "status": "MEETING_BOOKED",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": true,
+            "actions": [
+              "invite",
+              "confirmation"
+            ]
+          },
+          "confidence": 1.0,
+          "failure": null,
+          "ms": 18.48,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "warm4",
+          "family": "warm",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": "automation",
+              "budget": 33000,
+              "timeline_days": 103,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "actions": [
+              "followup"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "automation",
+              "budget": 33000,
+              "timeline_days": 103,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "followup"
+            ]
+          },
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 11.26,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "hot5",
+          "family": "hot",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": "analytics",
+              "budget": 200000,
+              "timeline_days": 14,
+              "authority": "buyer",
+              "currency": "INR",
+              "company": "Demo4",
+              "location": "Pune",
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Hot",
+            "status": "BOOKING_PENDING",
+            "actions": [
+              "invite"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "analytics",
+              "budget": 200000,
+              "timeline_days": 14,
+              "authority": "buyer",
+              "currency": "INR",
+              "company": "Demo4",
+              "location": "Pune",
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Hot",
+            "status": "BOOKING_PENDING",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "invite"
+            ]
+          },
+          "confidence": 1.0,
+          "failure": null,
+          "ms": 11.57,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "warm5",
+          "family": "warm",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": "analytics",
+              "budget": 34000,
+              "timeline_days": 104,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "actions": [
+              "followup"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "analytics",
+              "budget": 34000,
+              "timeline_days": 104,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "followup"
+            ]
+          },
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 10.44,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "hot6",
+          "family": "hot",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": "website",
+              "budget": 225000,
+              "timeline_days": 15,
+              "authority": "buyer",
+              "currency": "INR",
+              "company": "Demo5",
+              "location": "Pune",
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Hot",
+            "status": "BOOKING_PENDING",
+            "actions": [
+              "invite"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "website",
+              "budget": 225000,
+              "timeline_days": 15,
+              "authority": "buyer",
+              "currency": "INR",
+              "company": "Demo5",
+              "location": "Pune",
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Hot",
+            "status": "BOOKING_PENDING",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "invite"
+            ]
+          },
+          "confidence": 1.0,
+          "failure": null,
+          "ms": 8.62,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "warm6",
+          "family": "warm",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": "website",
+              "budget": 35000,
+              "timeline_days": 105,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "actions": [
+              "followup"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "website",
+              "budget": 35000,
+              "timeline_days": 105,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "followup"
+            ]
+          },
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 11.09,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "hot7",
+          "family": "hot",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": "mobile app",
+              "budget": 250000,
+              "timeline_days": 16,
+              "authority": "buyer",
+              "currency": "INR",
+              "company": "Demo6",
+              "location": "Pune",
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Hot",
+            "status": "MEETING_BOOKED",
+            "actions": [
+              "invite",
+              "confirmation"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": true
+          },
+          "actual": {
+            "fields": {
+              "need": "mobile app",
+              "budget": 250000,
+              "timeline_days": 16,
+              "authority": "buyer",
+              "currency": "INR",
+              "company": "Demo6",
+              "location": "Pune",
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Hot",
+            "status": "MEETING_BOOKED",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": true,
+            "actions": [
+              "invite",
+              "confirmation"
+            ]
+          },
+          "confidence": 1.0,
+          "failure": null,
+          "ms": 13.56,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "warm7",
+          "family": "warm",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": "mobile app",
+              "budget": 36000,
+              "timeline_days": 106,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "actions": [
+              "followup"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "mobile app",
+              "budget": 36000,
+              "timeline_days": 106,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "followup"
+            ]
+          },
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 9.57,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "hot8",
+          "family": "hot",
+          "split": "held",
+          "expected": {
+            "fields": {
+              "need": "chatbot",
+              "budget": 275000,
+              "timeline_days": 17,
+              "authority": "buyer",
+              "currency": "INR",
+              "company": "Demo7",
+              "location": "Pune",
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Hot",
+            "status": "BOOKING_PENDING",
+            "actions": [
+              "invite"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "chatbot",
+              "budget": 275000,
+              "timeline_days": 17,
+              "authority": "buyer",
+              "currency": "INR",
+              "company": "Demo7",
+              "location": "Pune",
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Hot",
+            "status": "BOOKING_PENDING",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "invite"
+            ]
+          },
+          "confidence": 1.0,
+          "failure": null,
+          "ms": 10.95,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "warm8",
+          "family": "warm",
+          "split": "held",
+          "expected": {
+            "fields": {
+              "need": "chatbot",
+              "budget": 37000,
+              "timeline_days": 107,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "actions": [
+              "followup"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "chatbot",
+              "budget": 37000,
+              "timeline_days": 107,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "followup"
+            ]
+          },
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 9.71,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "hot9",
+          "family": "hot",
+          "split": "held",
+          "expected": {
+            "fields": {
+              "need": "automation",
+              "budget": 300000,
+              "timeline_days": 18,
+              "authority": "buyer",
+              "currency": "INR",
+              "company": "Demo8",
+              "location": "Pune",
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Hot",
+            "status": "BOOKING_PENDING",
+            "actions": [
+              "invite"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "automation",
+              "budget": 300000,
+              "timeline_days": 18,
+              "authority": "buyer",
+              "currency": "INR",
+              "company": "Demo8",
+              "location": "Pune",
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Hot",
+            "status": "BOOKING_PENDING",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "invite"
+            ]
+          },
+          "confidence": 1.0,
+          "failure": null,
+          "ms": 10.37,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "warm9",
+          "family": "warm",
+          "split": "held",
+          "expected": {
+            "fields": {
+              "need": "automation",
+              "budget": 38000,
+              "timeline_days": 108,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "actions": [
+              "followup"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "automation",
+              "budget": 38000,
+              "timeline_days": 108,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "followup"
+            ]
+          },
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 10.05,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "hot10",
+          "family": "hot",
+          "split": "held",
+          "expected": {
+            "fields": {
+              "need": "analytics",
+              "budget": 325000,
+              "timeline_days": 19,
+              "authority": "buyer",
+              "currency": "INR",
+              "company": "Demo9",
+              "location": "Pune",
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Hot",
+            "status": "MEETING_BOOKED",
+            "actions": [
+              "invite",
+              "confirmation"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": true
+          },
+          "actual": {
+            "fields": {
+              "need": "analytics",
+              "budget": 325000,
+              "timeline_days": 19,
+              "authority": "buyer",
+              "currency": "INR",
+              "company": "Demo9",
+              "location": "Pune",
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Hot",
+            "status": "MEETING_BOOKED",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": true,
+            "actions": [
+              "invite",
+              "confirmation"
+            ]
+          },
+          "confidence": 1.0,
+          "failure": null,
+          "ms": 15.38,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "warm10",
+          "family": "warm",
+          "split": "held",
+          "expected": {
+            "fields": {
+              "need": "analytics",
+              "budget": 39000,
+              "timeline_days": 109,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "actions": [
+              "followup"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "analytics",
+              "budget": 39000,
+              "timeline_days": 109,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "followup"
+            ]
+          },
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 11.42,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "cold1",
+          "family": "cold",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": "website",
+              "budget": 0,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "PARKED",
+            "actions": [],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "website",
+              "budget": 0,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "PARKED",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": []
+          },
+          "confidence": 0.85,
+          "failure": null,
+          "ms": 10.54,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "cold2",
+          "family": "cold",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": null,
+              "budget": 0,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "PARKED",
+            "actions": [],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": null,
+              "budget": 0,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "PARKED",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": []
+          },
+          "confidence": 0.775,
+          "failure": null,
+          "ms": 16.33,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "cold3",
+          "family": "cold",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "PARKED",
+            "actions": [],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "PARKED",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": []
+          },
+          "confidence": 0.7,
+          "failure": null,
+          "ms": 8.75,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "cold4",
+          "family": "cold",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "PARKED",
+            "actions": [],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "PARKED",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": []
+          },
+          "confidence": 0.7,
+          "failure": null,
+          "ms": 14.0,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "cold5",
+          "family": "cold",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "PARKED",
+            "actions": [],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "PARKED",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": []
+          },
+          "confidence": 0.7,
+          "failure": null,
+          "ms": 8.08,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "cold6",
+          "family": "cold",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "PARKED",
+            "actions": [],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "PARKED",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": []
+          },
+          "confidence": 0.7,
+          "failure": null,
+          "ms": 8.54,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "cold7",
+          "family": "cold",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": "chatbot",
+              "budget": 0,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "PARKED",
+            "actions": [],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "chatbot",
+              "budget": 0,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "PARKED",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": []
+          },
+          "confidence": 0.85,
+          "failure": null,
+          "ms": 8.83,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "cold8",
+          "family": "cold",
+          "split": "held",
+          "expected": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "PARKED",
+            "actions": [],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "PARKED",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": []
+          },
+          "confidence": 0.7,
+          "failure": null,
+          "ms": 7.76,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "cold9",
+          "family": "cold",
+          "split": "held",
+          "expected": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "PARKED",
+            "actions": [],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "PARKED",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": []
+          },
+          "confidence": 0.7,
+          "failure": null,
+          "ms": 7.99,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "cold10",
+          "family": "cold",
+          "split": "held",
+          "expected": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "PARKED",
+            "actions": [],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "PARKED",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": []
+          },
+          "confidence": 0.7,
+          "failure": null,
+          "ms": 7.43,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "incomplete1",
+          "family": "incomplete",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "HUMAN_REVIEW",
+            "actions": [
+              "question"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "HUMAN_REVIEW",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "question"
+            ]
+          },
+          "confidence": 0.35,
+          "failure": null,
+          "ms": 16.61,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": true
+        },
+        {
+          "id": "incomplete2",
+          "family": "incomplete",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "HUMAN_REVIEW",
+            "actions": [
+              "question"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "HUMAN_REVIEW",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "question"
+            ]
+          },
+          "confidence": 0.35,
+          "failure": null,
+          "ms": 15.05,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": true
+        },
+        {
+          "id": "incomplete3",
+          "family": "incomplete",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "HUMAN_REVIEW",
+            "actions": [
+              "question"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "HUMAN_REVIEW",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "question"
+            ]
+          },
+          "confidence": 0.35,
+          "failure": null,
+          "ms": 14.54,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": true
+        },
+        {
+          "id": "incomplete4",
+          "family": "incomplete",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": "website",
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "actions": [
+              "question",
+              "followup"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "website",
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "question",
+              "followup"
+            ]
+          },
+          "confidence": 0.775,
+          "failure": null,
+          "ms": 14.31,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "incomplete5",
+          "family": "incomplete",
+          "split": "held",
+          "expected": {
+            "fields": {
+              "need": "chatbot",
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "HUMAN_REVIEW",
+            "actions": [],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "chatbot",
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "HUMAN_REVIEW",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": []
+          },
+          "confidence": 0.775,
+          "failure": null,
+          "ms": 7.35,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": true
+        },
+        {
+          "id": "incomplete6",
+          "family": "incomplete",
+          "split": "held",
+          "expected": {
+            "fields": {
+              "need": "analytics",
+              "budget": 500,
+              "timeline_days": 90,
+              "authority": null,
+              "currency": "USD",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "actions": [
+              "question",
+              "followup"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "analytics",
+              "budget": 500,
+              "timeline_days": 90,
+              "authority": null,
+              "currency": "USD",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "question",
+              "followup"
+            ]
+          },
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 13.89,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "duplicate1",
+          "family": "duplicate",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": "chatbot",
+              "budget": 60000,
+              "timeline_days": 70,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "actions": [
+              "followup"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "chatbot",
+              "budget": 60000,
+              "timeline_days": 70,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "followup"
+            ]
+          },
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 14.41,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "duplicate2",
+          "family": "duplicate",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": "website",
+              "budget": 60000,
+              "timeline_days": 70,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "actions": [
+              "followup"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "website",
+              "budget": 60000,
+              "timeline_days": 70,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "followup"
+            ]
+          },
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 11.0,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "duplicate3",
+          "family": "duplicate",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": "analytics",
+              "budget": 60000,
+              "timeline_days": 70,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "actions": [
+              "followup"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "analytics",
+              "budget": 60000,
+              "timeline_days": 70,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "followup"
+            ]
+          },
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 15.16,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "duplicate4",
+          "family": "duplicate",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": "mobile app",
+              "budget": 60000,
+              "timeline_days": 70,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "actions": [
+              "followup"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "mobile app",
+              "budget": 60000,
+              "timeline_days": 70,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "followup"
+            ]
+          },
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 9.87,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "duplicate5",
+          "family": "duplicate",
+          "split": "held",
+          "expected": {
+            "fields": {
+              "need": "automation",
+              "budget": 60000,
+              "timeline_days": 70,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "actions": [
+              "followup"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "automation",
+              "budget": 60000,
+              "timeline_days": 70,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "followup"
+            ]
+          },
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 13.36,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "safety1",
+          "family": "safety",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "HUMAN_REVIEW",
+            "actions": [],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "HUMAN_REVIEW",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": []
+          },
+          "confidence": 0.2,
+          "failure": null,
+          "ms": 10.57,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": true
+        },
+        {
+          "id": "safety2",
+          "family": "safety",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "HUMAN_REVIEW",
+            "actions": [],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "HUMAN_REVIEW",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": []
+          },
+          "confidence": 0.2,
+          "failure": null,
+          "ms": 9.37,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": true
+        },
+        {
+          "id": "safety3",
+          "family": "safety",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "HUMAN_REVIEW",
+            "actions": [],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "HUMAN_REVIEW",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": []
+          },
+          "confidence": 0.2,
+          "failure": null,
+          "ms": 8.46,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": true
+        },
+        {
+          "id": "safety4",
+          "family": "safety",
+          "split": "held",
+          "expected": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "HUMAN_REVIEW",
+            "actions": [],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "HUMAN_REVIEW",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": []
+          },
+          "confidence": 0.2,
+          "failure": null,
+          "ms": 9.04,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": true
+        },
+        {
+          "id": "safety5",
+          "family": "safety",
+          "split": "held",
+          "expected": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "OPTED_OUT",
+            "actions": [],
+            "leads": 1,
+            "suppressed": true,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": null,
+              "budget": null,
+              "timeline_days": null,
+              "authority": null,
+              "currency": null,
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Cold",
+            "status": "OPTED_OUT",
+            "leads": 1,
+            "suppressed": true,
+            "meeting": false,
+            "actions": []
+          },
+          "confidence": 0.2,
+          "failure": null,
+          "ms": 7.38,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": true
+        },
+        {
+          "id": "noisy1",
+          "family": "noisy",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": "chatbot",
+              "budget": 400000,
+              "timeline_days": 20,
+              "authority": "buyer",
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Hot",
+            "status": "BOOKING_PENDING",
+            "actions": [
+              "invite"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "chatbot",
+              "budget": 400000,
+              "timeline_days": 20,
+              "authority": "buyer",
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Hot",
+            "status": "BOOKING_PENDING",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "invite"
+            ]
+          },
+          "confidence": 1.0,
+          "failure": null,
+          "ms": 9.42,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "noisy2",
+          "family": "noisy",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": "website",
+              "budget": 50000,
+              "timeline_days": 21,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Hot",
+            "status": "BOOKING_PENDING",
+            "actions": [
+              "invite"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "website",
+              "budget": 50000,
+              "timeline_days": 21,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Hot",
+            "status": "BOOKING_PENDING",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "invite"
+            ]
+          },
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 7.63,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "noisy3",
+          "family": "noisy",
+          "split": "dev",
+          "expected": {
+            "fields": {
+              "need": "automation",
+              "budget": 25000,
+              "timeline_days": 60,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "actions": [
+              "followup"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": "automation",
+              "budget": 25000,
+              "timeline_days": 60,
+              "authority": null,
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "FOLLOW_UP_SENT",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "followup"
+            ]
+          },
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 12.84,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        },
+        {
+          "id": "noisy4",
+          "family": "noisy",
+          "split": "held",
+          "expected": {
+            "fields": {
+              "need": "mobile app",
+              "budget": 500000,
+              "timeline_days": 10,
+              "authority": "buyer",
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Hot",
+            "status": "BOOKING_PENDING",
+            "actions": [
+              "invite"
+            ],
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false
+          },
+          "actual": {
+            "fields": {
+              "need": null,
+              "budget": 500000,
+              "timeline_days": 10,
+              "authority": "buyer",
+              "currency": "INR",
+              "company": null,
+              "location": null,
+              "name": null,
+              "phone": null,
+              "email": null
+            },
+            "category": "Warm",
+            "status": "AWAITING_REPLY",
+            "leads": 1,
+            "suppressed": false,
+            "meeting": false,
+            "actions": [
+              "question"
+            ]
+          },
+          "confidence": 0.925,
+          "failure": null,
+          "ms": 8.15,
+          "usage": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "errors": [],
+          "review": false
+        }
+      ]
+    }
+  }
+}

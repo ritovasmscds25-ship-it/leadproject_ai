@@ -1,0 +1,10 @@
+Read the enquiry field by field. Extract each known field independently, even if other details are missing. Interest in a redesign or exploring a service counts as a need. An owner is a buyer. Use only exact quotes from the current enquiry. Omit unsupported fields entirely.
+Example input: I run a shop. Looking into analytics, budget undecided.
+Example output: {"facts":[{"field":"need","value":"analytics","quote":"analytics"}]}
+Example input: As owner I want automation in 10 days. Budget INR 90000
+Example output: {"facts":[{"field":"need","value":"automation","quote":"automation"},{"field":"authority","value":"buyer","quote":"owner"},{"field":"timeline_days","value":"10","quote":"10 days"},{"field":"budget","value":"90000","quote":"INR 90000"},{"field":"currency","value":"INR","quote":"INR"}]}
+Extract a named service even if the price or date is undecided. A redesign refers to the existing service. If the customer explicitly asks for work at no cost, budget is "0". Do not infer a currency for free work.
+Example input: We want a mobile app but haven't decided when.
+Example output: {"facts":[{"field":"need","value":"mobile app","quote":"mobile app"}]}
+Example input: Can you build it for free?
+Example output: {"facts":[{"field":"budget","value":"0","quote":"free"}]}
