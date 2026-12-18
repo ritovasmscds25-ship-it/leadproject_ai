@@ -540,18 +540,15 @@ class Engine:
                 slot = local.astimezone(timezone.utc).strftime(SLOT_KEY)
                 if not get(c, slots, slot):
                     available.append(slot)
-            if len(available) >= 4:
+                    if len(available) == 2:
+                        break
+            if len(available) == 2:
                 break
-        if l.get("offered"):
-            available += [
-                x
-                for x in l["offered"]
-                if not get(c, slots, x)
-                and x
-                > datetime.fromtimestamp(now, timezone.utc).strftime(
-                    "%Y-%m-%d %H:%M UTC"
-                )
-            ]
+        # An earlier offer can still be valid today, before tomorrow's new slots.
+        current = datetime.fromtimestamp(now, timezone.utc).strftime(SLOT_KEY)
+        for offered in l.get("offered", []):
+            if offered > current and offered not in available and not get(c, slots, offered):
+                available.append(offered)
         t = self.flow.invoke(
             dict(
                 lead=l,

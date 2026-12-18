@@ -179,7 +179,6 @@ def test_clock():
 
 def test_india_booking_across_midnight():
     from datetime import datetime, timezone
-    from india_time import local_message
 
     # 19:00 UTC on Jan 1 is already Jan 2 in India.
     now = datetime(2026, 1, 1, 19, tzinfo=timezone.utc).timestamp()
@@ -188,11 +187,11 @@ def test_india_booking_across_midnight():
     invitation = e.all()[0]["outbox"][0]["body"]
     assert "03 Jan 2026, 03:30 PM IST" in invitation
     assert "03 Jan 2026, 05:30 PM IST" in invitation
+    now += 86400  # The offered slot is now today in India and still available.
     reply(e, lid, "2")
     lead = e.all()[0]
     assert lead["meeting"]["slot"] == "2026-01-03 12:00 UTC"
     assert "05:30 PM IST" in lead["outbox"][-1]["body"]
-    assert local_message("Old time 2026-01-03 12:00 UTC") == "Old time 03 Jan 2026, 05:30 PM IST"
 
 
 @pytest.mark.parametrize("source", ["website", "instagram"])

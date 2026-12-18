@@ -39,11 +39,7 @@ const timestamp = (t) =>
   });
 const slotTime = (s) => Date.parse(s.replace(" ", "T").replace(" UTC", ":00Z"));
 const slot = (s) => timestamp(slotTime(s) / 1000) + " IST";
-const who = (l) =>
-  l.name ||
-  l.contacts.username ||
-  l.contacts.instagram ||
-  "Lead " + l.id.slice(0, 6);
+const who = (l) => l.name || l.contacts.username || "Lead " + l.id.slice(0, 6);
 const state = (s) => s.replaceAll("_", " ").toLowerCase();
 const fields = {
   need: "Project",
@@ -557,7 +553,7 @@ export default function Home() {
   const items = leads.flatMap((l) =>
     l.reviews.filter((r) => r.state !== "resolved").map((r) => [l, r]),
   );
-  const props = { run, busy, open: select };
+  const props = { run, busy };
   return (
     <>
       <aside className={menu ? "show" : ""}>
@@ -649,7 +645,9 @@ export default function Home() {
               <LeadList rows={rows} open={select} />
             )}
             {page === "Simulator" && <Simulator {...props} />}
-            {page === "Review" && <Queue items={items} {...props} />}
+            {page === "Review" && (
+              <Queue items={items} open={select} {...props} />
+            )}
             {page === "Operations" && extra && (
               <article>
                 <h2>Delivery and processing</h2>

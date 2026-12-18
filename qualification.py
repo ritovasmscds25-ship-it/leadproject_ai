@@ -127,8 +127,12 @@ def offline(s):
 
 
 def validate(raw, s):
+    return validate_facts(Extraction.model_validate_json(raw), s)
+
+
+def validate_facts(extraction, s):
     result = {}
-    for f in Extraction.model_validate_json(raw).facts:
+    for f in extraction.facts:
         k, v, q = f.field, f.value, f.quote
         if not q.strip() or q not in s or k in result or not v.strip():
             raise ValueError()
@@ -303,11 +307,11 @@ class Provider:
                 if self.variant == "offline":
                     return validate(raw, s)
                 # Only a schema-valid reply qualifies for evidence recovery.
-                Extraction.model_validate_json(raw)
+                extraction = Extraction.model_validate_json(raw)
                 explicit = validate(offline(s), s)
                 if "need" in explicit or explicit.get("budget", [None])[0] == 0:
                     fallback = explicit
-                result = validate(raw, s)
+                result = validate_facts(extraction, s)
                 for key in ("budget", "timeline_days", "currency", "authority", "need"):
                     if key in result and key not in explicit:
                         value, quote = result[key]
