@@ -1,6 +1,6 @@
 # Vercel branch checklist
 
-- [x] Website and Instagram simulation, replay and identity conflict handling. See server.py, workflow.py and test_pilot.py.
+- [x] Website and Instagram simulation, replay and identity conflict handling. See pilot_service.py, workflow.py and test_pilot.py.
 - [x] Evidence, model repair, scoring, opt-out and human escalation. See qualification.py, prompts/, test_extra.py and test_release.py.
 - [x] IST slot selection, CRM, review, dashboard sign-in and sign-out, evaluation and operations. See app/, test_browser.mjs and test_pilot.py. Browser verification used a local API.
 - [x] Supabase access checks with stubbed Auth, scheduled timeout test and PostgreSQL driver creation in test_cloud.py. Local suite passed 45 Python tests. The separate PostgreSQL integration test requires the isolated CI database.

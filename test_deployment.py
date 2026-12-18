@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 from fastapi.testclient import TestClient
-import server
+import pilot_service as server
 from deployment import problems
 from workflow import Engine
 
@@ -43,6 +43,8 @@ def test_settings():
 def test_vercel_can_discover_entrypoint():
     # A conditional export works at runtime but Vercel skips it during discovery.
     entry = Path(__file__).parent / "main.py"
+    # Vercel can select server.py before the guarded main.py entry point.
+    assert not entry.with_name("server.py").exists()
     assert any(
         isinstance(statement, ast.Assign)
         and any(isinstance(t, ast.Name) and t.id == "app" for t in statement.targets)
@@ -65,7 +67,7 @@ from fastapi.testclient import TestClient
 from main import app
 client = TestClient(app)
 assert '/dashboard.js' in client.get('/').text
-assert client.get('/server.py').status_code in (401, 503)
+assert client.get('/pilot_service.py').status_code in (401, 503)
 r = client.get('/api/pilot?route=/workspace')
 assert 'no-store' in r.headers['cache-control']
 assert 'DATABASE_URL' not in r.text

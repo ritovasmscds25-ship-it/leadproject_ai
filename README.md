@@ -15,7 +15,7 @@ npm.cmd ci
 npm.cmd run build
 $env:PILOT_STAFF_PASSWORD = [System.Net.NetworkCredential]::new('', (Read-Host 'Local staff password, at least 16 characters' -AsSecureString)).Password
 $env:DEMO = '1'
-.\.venv\Scripts\python.exe -m uvicorn server:app --host 127.0.0.1 --port 8010 --no-access-log
+.\.venv\Scripts\python.exe -m uvicorn pilot_service:app --host 127.0.0.1 --port 8010 --no-access-log
 ~~~
 
 ## Linux
@@ -27,7 +27,7 @@ npm ci
 npm run build
 read -rsp "Local staff password, at least 16 characters: " PILOT_STAFF_PASSWORD
 export PILOT_STAFF_PASSWORD DEMO=1
-.venv/bin/python -m uvicorn server:app --host 127.0.0.1 --port 8010 --no-access-log
+.venv/bin/python -m uvicorn pilot_service:app --host 127.0.0.1 --port 8010 --no-access-log
 ~~~
 
 Visit http://127.0.0.1:8010 and enter a synthetic email and the password you chose. Local authentication checks the password only. Keep the server on loopback. Leave SUPABASE_URL, DATABASE_URL and VERCEL unset for the offline demo. The local database is vercel-demo.db. On Linux use .venv/bin/python in place of the Windows path below.
@@ -44,7 +44,7 @@ The original assignment specified Streamlit, Plotly and pandas. This branch uses
 
 ## Deployment checks
 
-The Vercel entry point requires the server variables listed in [the setup guide](docs/deployment.md). Run `python deployment.py` with these variables exported in a private shell to check their format and the bundled data files. The command reads the current environment only. It never contacts providers. Local development uses server:app and skips cloud configuration.
+The Vercel entry point requires the server variables listed in [the setup guide](docs/deployment.md). Run `python deployment.py` with these variables exported in a private shell to check their format and the bundled data files. The command reads the current environment only. It never contacts providers. Local development uses pilot_service:app and skips cloud configuration.
 
 The [Linux workflow](.github/workflows/deployment.yml) checks the schema in a temporary PostgreSQL 17 database, runs the Python suite, bundles the dashboard with Node 24 and runs Chrome tests. It contains no deployment step. Check its result separately from Vercel.
 

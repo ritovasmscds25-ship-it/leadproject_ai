@@ -26,7 +26,7 @@ def create_app():
 
         return app
 
-    from server import app
+    from pilot_service import app
 
     return app
 

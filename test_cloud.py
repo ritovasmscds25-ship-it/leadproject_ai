@@ -1,5 +1,5 @@
 from fastapi.testclient import TestClient
-import server
+import pilot_service as server
 from workflow import Engine
 
 

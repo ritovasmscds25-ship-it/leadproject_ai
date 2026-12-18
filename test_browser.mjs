@@ -20,7 +20,7 @@ const python =
     : ".venv/bin/python";
 const api = spawn(
   python,
-  ["-m", "uvicorn", "server:app", "--port", "8024", "--no-access-log"],
+  ["-m", "uvicorn", "pilot_service:app", "--port", "8024", "--no-access-log"],
   { env, stdio: "inherit" },
 );
 let browser;
