@@ -1,4 +1,4 @@
-# Mini PRD · LeadPilot AI
+# Mini PRD · leadproject_ai
 
 ## Problem and outcome
 

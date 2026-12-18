@@ -127,6 +127,9 @@ aside {
   gap: 11px;
   letter-spacing: -0.6px;
 }
+aside .brand {
+  font-size: 19px;
+}
 .brand i,
 .item i {
   border-radius: 12px;

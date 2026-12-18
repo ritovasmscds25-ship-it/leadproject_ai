@@ -1,4 +1,4 @@
-# LeadPilot evaluation
+# leadproject_ai evaluation
 Qwen 2.5 3B via local Ollama with deterministic rules and evidence checks. Scores measure the combined system. Each prompt runs the same 50 synthetic scenarios with fresh SQLite databases, a fixed clock and simulated delivery. No exclusions. Timing includes retries and excludes startup and simulated waits. External API fees are zero. Electricity and hardware costs are unmeasured.
 
 Variant | Split | Accuracy | Hot recall | Hot precision | Route | Duplicate | Safety | Unintended sends | Mean / p95 ms | USD per lead

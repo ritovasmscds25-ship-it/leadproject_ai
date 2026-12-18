@@ -1,6 +1,6 @@
 import "./style.css";
 export const metadata = {
-  title: "LeadPilot • Sales workspace",
+  title: "leadproject_ai • Sales workspace",
   description: "Qualify enquiries and arrange consultations.",
 };
 export default function Layout({ children }) {

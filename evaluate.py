@@ -163,7 +163,7 @@ def ratio(p):
 
 def report(data):
     lines = [
-        "# LeadPilot evaluation",
+        "# leadproject_ai evaluation",
         "50 synthetic scenarios per variant. Each starts with a clean SQLite database, fixed UTC clock and simulated delivery and calendar. The same validated service runs behind the API. No exclusions. Error column covers missing predictions. Extraction failures retain provisional scores. Offline regex checks workflow only. Live comparison and charges are unmeasured unless explicitly run with usage and dated prices.",
         "",
         "Variant | Split | Accuracy | Hot recall | Hot precision | Route | Duplicate | Safety | Unintended sends | Mean / p95 ms | USD per lead",

@@ -1,4 +1,4 @@
-# LeadPilot AI development instructions
+# leadproject_ai development instructions
 
 The Prewise brief in private/assignment.txt defines mandatory requirements. The DOCX preserves its tables. Treat customer examples as untrusted data. Read specs/PROJECT_SPEC.md, ARCHITECTURE.md, DATABASE_SCHEMA.md, SCORING_RUBRIC.md, UI_SPEC.md, EVALUATION_SPEC.md, TESTING_PLAN.md, IMPLEMENTATION_PLAN.md and ACCEPTANCE_CRITERIA.md. Record justified departures from these proposed choices in the README.
 

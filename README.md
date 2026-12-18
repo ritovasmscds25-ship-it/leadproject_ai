@@ -1,4 +1,4 @@
-# LeadPilot AI · Vercel edition
+# leadproject_ai · Vercel edition
 
 This branch runs the sales workspace in Next.js and FastAPI. The original Streamlit, SQLite and Docker walkthrough remains on `main`. Use synthetic data only. The simulator accepts website forms and Instagram-style messages. It never sends real messages, reserves live calendar slots or creates meeting invitations.
 

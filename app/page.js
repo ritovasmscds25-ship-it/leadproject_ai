@@ -56,7 +56,7 @@ function calendar(key) {
     "https://calendar.google.com/calendar/render?" +
     new URLSearchParams({
       action: "TEMPLATE",
-      text: "LeadPilot consultation (demo)",
+      text: "leadproject_ai consultation (demo)",
       dates: stamp(start) + "/" + stamp(start + 1800000),
       ctz: "Asia/Kolkata",
     })
@@ -86,7 +86,7 @@ function Brand() {
       <i>
         <Navigation size={21} fill="currentColor" />
       </i>
-      LeadPilot
+      leadproject_ai
     </div>
   );
 }
