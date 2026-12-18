@@ -1,5 +1,5 @@
 node_modules/
-.next/
+static/dashboard.*
 .vercel/
 playwright-report/
 test-results/

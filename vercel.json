@@ -1,12 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "nextjs",
-  "installCommand": "npm ci",
+  "framework": "fastapi",
+  "buildCommand": "npm ci --include=dev && npm run build",
   "regions": ["bom1"],
   "functions": {
-    "api/pilot.py": {
+    "main.py": {
       "maxDuration": 120,
-      "excludeFiles": "{.next/**,node_modules/**,app/**,docs/**,specs/**,examples/**,test_*.py,tests/**,cases.jsonl,.github/**,audit/**,.venv/**}"
+      "excludeFiles": "{node_modules/**,app/**,docs/**,specs/**,examples/**,test_*.py,tests/**,cases.jsonl,.github/**,audit/**,.venv/**}"
     }
   },
   "crons": [{ "path": "/api/pilot", "schedule": "0 4 * * *" }]

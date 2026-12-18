@@ -2,7 +2,7 @@
 
 ```mermaid
 flowchart TD
- U[Next.js staff dashboard] --> V[FastAPI and Supabase Auth]
+ U[React staff dashboard] --> V[FastAPI and Supabase Auth]
  V --> I[Instagram simulator]
  V --> W[Website simulator]
  I --> A[FastAPI intake]

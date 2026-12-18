@@ -1,5 +1,4 @@
 .venv/
-.next/
 node_modules/
 .github/
 .pytest_cache/

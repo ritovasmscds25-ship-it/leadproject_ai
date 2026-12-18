@@ -42,7 +42,7 @@ def test_settings():
 
 def test_vercel_can_discover_entrypoint():
     # A conditional export works at runtime but Vercel skips it during discovery.
-    entry = Path(__file__).parent / "api" / "pilot.py"
+    entry = Path(__file__).parent / "main.py"
     assert any(
         isinstance(statement, ast.Assign)
         and any(isinstance(t, ast.Name) and t.id == "app" for t in statement.targets)
@@ -62,8 +62,11 @@ def test_vercel_import(tmp_path, configured):
     # A fresh process catches import-time errors, wrong working directories and SQLite fallback.
     program = """
 from fastapi.testclient import TestClient
-from api.pilot import app
-r = TestClient(app).get('/api/pilot?route=/workspace')
+from main import app
+client = TestClient(app)
+assert '/dashboard.js' in client.get('/').text
+assert client.get('/server.py').status_code in (401, 503)
+r = client.get('/api/pilot?route=/workspace')
 assert 'no-store' in r.headers['cache-control']
 assert 'DATABASE_URL' not in r.text
 print(r.status_code)

@@ -1,4 +1,5 @@
-"use client";
+import { createRoot } from "react-dom/client";
+import "./style.css";
 import { useState, useEffect } from "react";
 import {
   Navigation,
@@ -441,7 +442,7 @@ function Queue({ items, run, busy, open }) {
     </article>
   );
 }
-export default function Home() {
+function Home() {
   const [data, setData] = useState(null),
     [page, setPage] = useState("Overview"),
     [busy, setBusy] = useState(true),
@@ -716,3 +717,5 @@ export default function Home() {
     </>
   );
 }
+
+createRoot(document.getElementById("root")).render(<Home />);

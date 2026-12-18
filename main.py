@@ -6,7 +6,7 @@ import os
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 
-from deployment import problems
+from deployment import dashboard_asset, problems
 
 issues = problems(os.environ)
 
@@ -18,7 +18,7 @@ def create_app():
 
         @app.middleware("http")
         async def unavailable(request, call_next):
-            return JSONResponse(
+            return dashboard_asset(request) or JSONResponse(
                 {"detail": "Deployment configuration incomplete"},
                 503,
                 headers={"Cache-Control": "no-store"},

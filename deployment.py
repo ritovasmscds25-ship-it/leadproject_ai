@@ -5,6 +5,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from uuid import UUID
 
+from fastapi.responses import FileResponse
 from sqlalchemy.engine import make_url
 from sqlalchemy.exc import ArgumentError
 
@@ -16,6 +17,16 @@ ASSETS = (
     "prompts/v1.txt",
     "prompts/v2.txt",
 )
+
+
+def dashboard_asset(request):
+    # Match exact public URLs before API authorization. Never accept arbitrary paths.
+    if request.method in ("GET", "HEAD") and request.url.path in (
+        "/", "/dashboard.js", "/dashboard.css"
+    ):
+        name = request.url.path[1:] or "index.html"
+        return FileResponse(ROOT / "static" / name)
+    return None
 
 
 def problems(env):

@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field, SecretStr
 from sqlalchemy.exc import SQLAlchemyError
 from typing import Literal
 
+from deployment import dashboard_asset
 from qualification import Website, Instagram, Reply, Provider
 from workflow import Engine
 
@@ -84,7 +85,7 @@ async def authorized(request):
 @app.middleware("http")
 async def authorize(request, call_next):
     try:
-        response = await dispatch(request, call_next)
+        response = dashboard_asset(request) or await dispatch(request, call_next)
     except AuthUnavailable:
         response = JSONResponse({"detail": "Authentication service unavailable"}, 503)
     response.headers["Cache-Control"] = "private, no-store"
@@ -99,7 +100,7 @@ async def auth_failed(request, exc):
 async def dispatch(request, call_next):
     # One Vercel Python function. Dispatch only to the FastAPI router.
     path = request.url.path
-    if path in ("/api/pilot", "/api/pilot.py"):
+    if path == "/api/pilot":
         path = request.query_params.get("route", "/cron")
         if not path.startswith("/") or "//" in path:
             return JSONResponse({"detail": "Unknown route"}, 404)

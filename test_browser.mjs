@@ -11,7 +11,6 @@ const env = {
   DEMO: "1",
   PILOT_PROMPT: "offline",
   PILOT_STAFF_PASSWORD: password,
-  NEXT_TELEMETRY_DISABLED: "1",
 };
 delete env.VERCEL;
 delete env.SUPABASE_URL;
@@ -24,29 +23,25 @@ const api = spawn(
   ["-m", "uvicorn", "server:app", "--port", "8024", "--no-access-log"],
   { env, stdio: "inherit" },
 );
-const web = spawn(
-  process.execPath,
-  ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", "3024"],
-  { env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1" }, stdio: "inherit" },
-);
 let browser;
 try {
   for (const [port, path] of [
     [8024, "/health"],
-    [3024, "/"],
+    [8024, "/"],
   ]) {
     let ready = false;
     for (let i = 0; i < 90 && !ready; i++) {
       try {
-        await fetch(local + port + path);
+        const result = await fetch(local + port + path);
+        if (path === "/" && !result.ok) throw new Error("Dashboard unavailable");
         ready = true;
       } catch {
         await sleep(500);
       }
     }
     assert(
-      ready && api.exitCode === null && web.exitCode === null,
-      "Check local ports 8024 and 3024",
+      ready && api.exitCode === null,
+      "Check local port 8024",
     );
   }
   browser = await chromium.launch({
@@ -55,15 +50,7 @@ try {
   const page = await browser.newPage();
   const errors = [];
   page.on("pageerror", (err) => errors.push(err.message));
-  // next start doesn't provide the Vercel Python runtime. Substitute the local ASGI process.
-  await page.route("**/api/pilot?*", async (route) =>
-    route.fulfill({
-      response: await route.fetch({
-        url: route.request().url().replace(":3024/", ":8024/"),
-      }),
-    }),
-  );
-  await page.goto(local + "3024");
+  await page.goto(local + "8024");
   const click = (name) =>
     page.getByRole("button", { name, exact: true }).click({ timeout: 10000 });
   const see = (text) =>
@@ -116,6 +103,5 @@ try {
   console.log("Browser checks passed");
 } finally {
   await browser?.close();
-  web.kill();
   api.kill();
 }
