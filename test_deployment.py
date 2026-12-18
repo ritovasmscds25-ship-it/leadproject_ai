@@ -25,6 +25,40 @@ def settings():
     }
 
 
+def test_sqlite_reviewer(tmp_path):
+    key = "PILOT_SQLITE_DEMO_PASSWORD"
+    assert key in problems({key: "short"})
+    env = {**os.environ, **settings(), key: "x" * 32, "PILOT_PROMPT": "v2",
+           "PYTHONPATH": str(Path(__file__).resolve().parent)}
+    program = """
+import os
+from fastapi.testclient import TestClient
+from main import app
+import pilot_service as service
+c = TestClient(app, base_url="https://example.test", headers={"X-Pilot": "dashboard"})
+url = "/api/pilot?route="
+assert c.get(url + "/workspace").status_code == 401
+login = {"email":"reviewer@example.com", "password":"wrong"}
+assert c.post(url + "/login", json=login).status_code == 401
+login["password"] = os.environ["PILOT_SQLITE_DEMO_PASSWORD"]
+r = c.post(url + "/login", json=login)
+assert r.status_code == 200 and "Secure" in r.headers["set-cookie"]
+token = c.cookies.get(service.session_name)
+assert not service.valid_demo_session(token + "x")
+assert service.engine.db.dialect.name == "sqlite"
+data = c.get(url + "/workspace").json()
+assert data["health"]["temporary"] and data["health"]["mode"] == "offline"
+assert c.post(url + "/webhooks/instagram", json={
+    "event_id":"demo1", "username":"buyer", "message":"Hi"}).status_code == 200
+assert len(c.get(url + "/workspace").json()["leads"]) == 1
+assert c.get("/api/pilot").json() == {"scheduled": False}
+c.post(url + "/logout")
+assert c.get(url + "/workspace").status_code == 401
+"""
+    subprocess.run([sys.executable, "-c", program], cwd=tmp_path, env=env, check=True)
+    assert not list(tmp_path.glob("*.db"))
+
+
 def test_settings():
     base = settings()
     assert not problems(base)
@@ -59,6 +93,7 @@ def test_vercel_import(tmp_path, configured):
         **settings(),
         "PYTHONPATH": str(Path(__file__).resolve().parent),
     }
+    env.pop("PILOT_SQLITE_DEMO_PASSWORD", None)
     if not configured:
         env.pop("DATABASE_URL")
     # A fresh process catches import-time errors, wrong working directories and SQLite fallback.

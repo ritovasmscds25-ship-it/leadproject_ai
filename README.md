@@ -4,6 +4,10 @@ This branch runs the sales workspace in FastAPI with a React dashboard. The orig
 
 [Deploy on Vercel](docs/deployment.md) · [Demo](docs/demo.md) · [Workflow](specs/ARCHITECTURE.md) · [Scoring](specs/SCORING_RUBRIC.md) · [Prompts](prompts/README.md) · [Evaluation](docs/analysis.md) · [Checklist](specs/ACCEPTANCE_CRITERIA.md)
 
+## Temporary SQLite reviewer demo on Vercel
+
+Use the [one-variable demo setup](docs/deployment.md#temporary-sqlite-demo) for a review without Supabase. SQLite runs in memory to avoid filesystem writes. Each server instance has its own sample data and can lose it at any time. The demo uses a shared reviewer login, offline extraction and simulated providers. For lasting data, individual staff accounts or scheduled work use the PostgreSQL setup.
+
 ## Windows PowerShell
 
 Use Node.js 24.x with npm, Python 3.13 and a fresh environment. Run from the repository root.
@@ -44,7 +48,7 @@ The original assignment specified Streamlit, Plotly and pandas. This branch uses
 
 ## Deployment checks
 
-The Vercel entry point requires the server variables listed in [the setup guide](docs/deployment.md). Run `python deployment.py` with these variables exported in a private shell to check their format and the bundled data files. The command reads the current environment only. It never contacts providers. Local development uses pilot_service:app and skips cloud configuration.
+The PostgreSQL deployment requires the server variables listed in [the setup guide](docs/deployment.md). Run `python deployment.py` with these variables exported in a private shell to check their format and the bundled data files. The command reads the current environment only. It never contacts providers. Local development uses pilot_service:app and skips cloud configuration.
 
 The [Linux workflow](.github/workflows/deployment.yml) checks the schema in a temporary PostgreSQL 17 database, runs the Python suite, bundles the dashboard with Node 24 and runs Chrome tests. It contains no deployment step. Check its result separately from Vercel.
 

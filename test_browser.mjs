@@ -7,20 +7,16 @@ const password = randomBytes(24).toString("hex");
 const local = "http://127.0.0.1:";
 const env = {
   ...process.env,
-  DATABASE_URL: "sqlite://",
-  DEMO: "1",
-  PILOT_PROMPT: "offline",
-  PILOT_STAFF_PASSWORD: password,
+  VERCEL: "1",
+  PILOT_SQLITE_DEMO_PASSWORD: password,
 };
-delete env.VERCEL;
-delete env.SUPABASE_URL;
 const python =
   process.platform === "win32"
     ? ".venv/Scripts/python.exe"
     : ".venv/bin/python";
 const api = spawn(
   python,
-  ["-m", "uvicorn", "pilot_service:app", "--port", "8024", "--no-access-log"],
+  ["-m", "uvicorn", "main:app", "--port", "8024", "--no-access-log"],
   { env, stdio: "inherit" },
 );
 let browser;
@@ -55,9 +51,10 @@ try {
     page.getByRole("button", { name, exact: true }).click({ timeout: 10000 });
   const see = (text) =>
     page.getByText(text, { exact: false }).first().waitFor({ timeout: 10000 });
-  await page.getByLabel("Email").fill("staff@example.com");
+  await page.getByLabel("Email").fill("reviewer@example.com");
   await page.getByLabel("Password").fill(password);
   await click("Sign in");
+  await see("SQLite demo");
   await click("New lead");
   await click("Qualify lead");
   await page.locator(".slot").first().click({ timeout: 10000 });

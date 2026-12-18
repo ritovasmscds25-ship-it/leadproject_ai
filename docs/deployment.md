@@ -1,6 +1,14 @@
 # Private Vercel deployment
 
-Deploy the **vercel-deployment** branch from the repository root. The main branch still contains the Streamlit version. Keep staging private and use synthetic contacts. This configuration does not create accounts, publish code or connect real messaging channels.
+Deploy the branch containing this FastAPI version from the repository root. Keep staging private and use synthetic contacts. This configuration does not create accounts, publish code or connect real messaging channels.
+
+## Temporary SQLite demo
+
+1. In a demo project select FastAPI and the repository root. Use the build command from vercel.json. Check that the production branch contains this version.
+2. Generate a unique reviewer password with `python -c "import secrets; print(secrets.token_urlsafe(24))"`. Save it privately. Set **PILOT_SQLITE_DEMO_PASSWORD** as a sensitive Production variable before deploying. It must be at least 24 characters with no surrounding whitespace. No other variable is required.
+3. Deploy the new commit. Sign in as `reviewer@example.com` with that password. Check the SQLite banner and try a synthetic lead. Share access privately. Sessions last 30 minutes.
+4. In demo mode the database, Supabase credentials, model settings and scheduled actions are ignored. Use the simulator to advance time. Everyone using the same instance shares its sample leads. Switching instances, cold starts and new deployments can reset the view. Use synthetic inputs only.
+5. To restore persistent mode, remove the demo variable, configure the settings below and redeploy. No demo records are copied to PostgreSQL.
 
 ## 1. Prepare Supabase
 

@@ -29,8 +29,16 @@ def dashboard_asset(request):
     return None
 
 
+DEMO_KEY = "PILOT_SQLITE_DEMO_PASSWORD"
+
+
 def problems(env):
     errors = [file for file in ASSETS if not (ROOT / file).is_file()]
+    if DEMO_KEY in env:
+        password = env[DEMO_KEY]
+        if len(password) < 24 or password.strip() != password:
+            errors.append(DEMO_KEY)
+        return errors
     try:
         db = make_url(env.get("DATABASE_URL", ""))
         if (

@@ -1,4 +1,4 @@
-"""Vercel-only entry point. Never fall back to local SQLite or password login."""
+"""Vercel-only entry point. Require explicit configuration for the temporary SQLite demo."""
 
 import logging
 import os

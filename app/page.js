@@ -610,6 +610,12 @@ function Home() {
           </div>
         </header>
         <small>Synthetic data only · Messages and meetings are simulated</small>
+        {health.temporary && (
+          <p role="status">
+            SQLite demo. Shared sample data may reset when the server restarts or
+            switches instances.
+          </p>
+        )}
         {error && <p role="alert">{error}</p>}
         {busy && <p role="status">Updating workspace…</p>}
         {["Overview", "CRM"].includes(page) && (

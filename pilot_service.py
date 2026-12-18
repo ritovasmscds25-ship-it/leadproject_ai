@@ -1,6 +1,9 @@
 """Shared ASGI service for Vercel and local development."""
 
+import hashlib
+import hmac
 import json
+import time
 from pathlib import Path
 import os
 import secrets
@@ -13,26 +16,46 @@ from pydantic import BaseModel, Field, SecretStr
 from sqlalchemy.exc import SQLAlchemyError
 from typing import Literal
 
-from deployment import dashboard_asset
+from deployment import DEMO_KEY, dashboard_asset, problems
 from qualification import Website, Instagram, Reply, Provider
 from workflow import Engine
 
-hosted = bool(os.getenv("VERCEL") or os.getenv("SUPABASE_URL"))
-database = os.getenv("DATABASE_URL", "")
-if hosted and not database.startswith("postgresql+psycopg://"):
+sqlite_demo = DEMO_KEY in os.environ
+if sqlite_demo and problems(os.environ):
+    raise RuntimeError("Incomplete SQLite demo configuration")
+hosted = bool(sqlite_demo or os.getenv("VERCEL") or os.getenv("SUPABASE_URL"))
+database = "sqlite://" if sqlite_demo else os.getenv("DATABASE_URL", "")
+if hosted and not sqlite_demo and not database.startswith("postgresql+psycopg://"):
     raise RuntimeError("Configure a PostgreSQL connection for Vercel")
 engine = Engine(
     database or "sqlite:///vercel-demo.db",
-    Provider(os.getenv("PILOT_PROMPT", "offline")),
+    Provider("offline" if sqlite_demo else os.getenv("PILOT_PROMPT", "offline")),
 )
-demo = not hosted and os.getenv("DEMO") == "1"
+demo = sqlite_demo or (not hosted and os.getenv("DEMO") == "1")
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
-session_name = "pilot_session"
+session_name = "pilot_demo_session" if sqlite_demo else "pilot_session"
 local_session = secrets.token_urlsafe(32)
 
 
 def matches(actual, expected):
     return secrets.compare_digest(actual.encode(), expected.encode())
+
+
+def demo_signature(payload):
+    # Stateless login survives a cold start even though demo leads do not.
+    return hmac.new(
+        os.environ[DEMO_KEY].encode(), b"reviewer:" + payload.encode(), hashlib.sha256
+    ).hexdigest()
+
+
+def valid_demo_session(token):
+    payload, _, signature = token.rpartition(".")
+    expiry, _, nonce = payload.partition(".")
+    return (
+        len(expiry) == 10 and expiry.isascii() and expiry.isdigit()
+        and int(expiry) > time.time() and len(nonce) == 32
+        and matches(signature, demo_signature(payload))
+    )
 
 
 class AuthUnavailable(Exception):
@@ -71,6 +94,8 @@ def staff(user):
 
 async def authorized(request):
     token = request.cookies.get(session_name, "")
+    if sqlite_demo:
+        return valid_demo_session(token)
     if not hosted:
         key = os.getenv("PILOT_API_TOKEN", "")
         return matches(token, local_session) or (
@@ -106,6 +131,8 @@ async def dispatch(request, call_next):
             return JSONResponse({"detail": "Unknown route"}, 404)
         request.scope["path"] = path
     if path == "/cron":
+        if sqlite_demo:
+            return JSONResponse({"scheduled": False})
         secret = os.getenv("CRON_SECRET", "")
         if len(secret) < 32 or not matches(
             request.headers.get("authorization", ""), "Bearer " + secret
@@ -130,7 +157,14 @@ class Login(BaseModel):
 @app.post("/login")
 async def login(body: Login):
     password = body.password.get_secret_value()
-    if hosted:
+    if sqlite_demo:
+        if body.email.strip().lower() != "reviewer@example.com" or not matches(
+            password, os.environ[DEMO_KEY]
+        ):
+            raise HTTPException(401, "Invalid staff credentials")
+        payload = f"{int(time.time()) + 1800}.{secrets.token_hex(16)}"
+        token = f"{payload}.{demo_signature(payload)}"
+    elif hosted:
         result = await supabase(
             "token?grant_type=password",
             json={"email": body.email, "password": password},
@@ -211,6 +245,7 @@ def health():
         mode=engine.provider.variant,
         model=engine.provider.model,
         demo=demo,
+        temporary=sqlite_demo,
         calendar="simulated",
         delivery="simulated",
     )
