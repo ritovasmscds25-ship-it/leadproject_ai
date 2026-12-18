@@ -2,19 +2,19 @@
 
 ```mermaid
 flowchart TD
- U[React staff dashboard] --> V[FastAPI and Supabase Auth]
+ U[React staff dashboard] --> V[FastAPI and signed sessions]
  V --> I[Instagram simulator]
  V --> W[Website simulator]
  I --> A[FastAPI intake]
  W --> A
- J[Daily Vercel Cron] --> Q
+ J[Manual demo clock] --> Q
  A --> D[Durable event and identity check]
  D -->|Replay| X[Return existing status]
  D --> G[Consent and safety]
  G -->|Opt out| O[Suppress delivery]
  G -->|Sensitive| H[Human queue]
  G -->|Eligible| L[Offline or hosted extraction and validation]
- L --> C[(Supabase PostgreSQL CRM and history)]
+ L --> C[(SQLite CRM and history)]
  C -->|Incomplete| Q[Clarify once]
  Q -->|Reply| A
  Q -->|Timeout| S[Score]

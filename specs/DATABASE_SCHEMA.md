@@ -1,6 +1,6 @@
 # Relational design
 
-Use UUID primary keys, UTC timestamps and migrations. Provide a local initialiser and PostgreSQL DDL. Use foreign keys for all lead references.
+Use UUID primary keys, UTC timestamps and migrations. SQLAlchemy initializes SQLite tables at startup. Use foreign keys for all lead references.
 
 | Table | Columns and constraints |
 |---|---|

@@ -1,6 +1,6 @@
 # Three-minute walkthrough · Vercel edition
 
-Use a fresh synthetic workspace. Follow README for local setup and enable DEMO=1 locally if showing the 24-hour timeout. On a hosted demo, prepare an overdue review in advance and let the scheduled job process it. Do not display credentials.
+Use a fresh synthetic workspace. Follow README for local setup and enable DEMO=1 locally if showing the 24-hour timeout. On a hosted demo, use the simulator to advance time. Do not display credentials.
 
 | Time | Action | Explanation |
 |---|---|---|

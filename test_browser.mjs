@@ -1,3 +1,6 @@
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { chromium } from "playwright-core";
 import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
@@ -5,7 +8,9 @@ import { setTimeout as sleep } from "node:timers/promises";
 import assert from "node:assert/strict";
 const password = randomBytes(24).toString("hex");
 const local = "http://127.0.0.1:";
+const temp = mkdtempSync(join(tmpdir(), "review-browser-"));
 const env = {
+  TMPDIR: temp,
   ...process.env,
   VERCEL: "1",
   PILOT_SQLITE_DEMO_PASSWORD: password,
@@ -101,4 +106,6 @@ try {
 } finally {
   await browser?.close();
   api.kill();
+  if (api.exitCode === null && !api.signalCode) await new Promise(resolve => api.once("exit", resolve));
+  rmSync(temp, {recursive: true, force: true, maxRetries: 3});
 }

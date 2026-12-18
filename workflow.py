@@ -382,21 +382,13 @@ def decide(t):
 
 class Engine:
     def __init__(self, url="sqlite://", provider=None, clock=time.time):
-        self.db = db.create_engine(
-            url,
-            **(
-                dict(
-                    poolclass=db.pool.StaticPool,
-                    connect_args={"check_same_thread": False},
-                )
-                if url == "sqlite://"
-                else dict(poolclass=db.pool.NullPool, connect_args={"prepare_threshold": None, "connect_timeout": 5})
-                if url.startswith("postgresql+psycopg:")
-                else {}
-            ),
-        )
-        if self.db.dialect.name == "sqlite":
-            meta.create_all(self.db)
+        if not url.startswith("sqlite://"):
+            raise ValueError("Expected a SQLite URL")
+        options = {}
+        if url == "sqlite://":
+            options = dict(poolclass=db.pool.StaticPool, connect_args={"check_same_thread": False})
+        self.db = db.create_engine(url, **options)
+        meta.create_all(self.db)
         self.lock = RLock()
         self.clock = clock
         self.provider = provider or Provider()
@@ -406,9 +398,8 @@ class Engine:
     @contextmanager
     def write(self):
         with self.db.begin() as connection:
-            # A process-local lock cannot coordinate separate serverless instances.
-            if self.db.dialect.name == "postgresql":
-                connection.execute(db.text("SELECT pg_advisory_xact_lock(71028197)"))
+            # Reserve the writer before checking availability across connections.
+            connection.exec_driver_sql("BEGIN IMMEDIATE")
             yield connection
 
     def fault(self, k):

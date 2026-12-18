@@ -8,6 +8,5 @@
       "maxDuration": 120,
       "excludeFiles": "{node_modules/**,app/**,docs/**,specs/**,examples/**,test_*.py,tests/**,cases.jsonl,.github/**,audit/**,.venv/**}"
     }
-  },
-  "crons": [{ "path": "/api/pilot", "schedule": "0 4 * * *" }]
+  }
 }
