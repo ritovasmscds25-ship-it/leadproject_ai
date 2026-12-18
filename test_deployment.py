@@ -1,3 +1,4 @@
+import ast
 import os
 from pathlib import Path
 import subprocess
@@ -37,6 +38,16 @@ def test_settings():
     }.items():
         assert problems({**base, name: bad}) == [name]
     assert problems({**base, "PILOT_PROMPT": "v1"}) == ["OPENAI_API_KEY"]
+
+
+def test_vercel_can_discover_entrypoint():
+    # A conditional export works at runtime but Vercel skips it during discovery.
+    entry = Path(__file__).parent / "api" / "pilot.py"
+    assert any(
+        isinstance(statement, ast.Assign)
+        and any(isinstance(t, ast.Name) and t.id == "app" for t in statement.targets)
+        for statement in ast.parse(entry.read_text(encoding="utf-8")).body
+    )
 
 
 @pytest.mark.parametrize("configured", [True, False])
