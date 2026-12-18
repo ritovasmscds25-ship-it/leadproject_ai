@@ -70,13 +70,22 @@ async function request(path, data) {
     headers: { "Content-Type": "application/json", "X-Pilot": "dashboard" },
     body: JSON.stringify(data),
   });
+  if (response.status === 503) {
+    const { code } = (await response.json().catch(() => null)) || {};
+    const messages = {
+      reviewer_setup: "Reviewer sign-in is disabled. Set PILOT_SQLITE_DEMO_PASSWORD in Vercel to at least 24 characters with no surrounding spaces, then redeploy.",
+      missing_assets: "The deployment is missing required files. Check the deployment logs and redeploy.",
+      local_setup: "Set PILOT_STAFF_PASSWORD to at least 16 characters and restart the local server.",
+    };
+    throw new Error(messages[code] || "Service temporarily unavailable (503). Try again shortly.");
+  }
   if (!response.ok)
     throw new Error(
       {
-        401: "Sign in with your staff credentials.",
+        401: path === "/login" ? "Incorrect email or password." : "Sign in with your staff credentials.",
         422: "Check your fields and try again.",
         409: "This record changed. Refresh and try again.",
-      }[response.status] || "Service unavailable. Check the server settings.",
+      }[response.status] || `Service unavailable (HTTP ${response.status}). Check the server settings.`,
       { cause: response.status },
     );
   return response.json();

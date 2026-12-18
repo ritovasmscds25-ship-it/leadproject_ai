@@ -109,9 +109,11 @@ async def login(body: Login):
         token = f"{payload}.{demo_signature(payload)}"
     else:
         expected = os.getenv("PILOT_STAFF_PASSWORD", "")
+        if len(expected.strip()) < 16:
+            return JSONResponse({"code": "local_setup"}, 503)
         token = (
             local_session
-            if len(expected.strip()) >= 16 and matches(password, expected)
+            if matches(password, expected)
             else None
         )
     if not token:

@@ -88,6 +88,8 @@ assert client.get('/pilot_service.py').status_code in (401, 503)
 r = client.get('/api/pilot?route=/workspace')
 assert 'no-store' in r.headers['cache-control']
 assert 'PILOT_SQLITE_DEMO_PASSWORD' not in r.text
+if r.status_code == 503:
+    assert r.json()["code"] == "reviewer_setup"
 print(r.status_code)
 """
     result = subprocess.run(
