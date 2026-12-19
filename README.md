@@ -142,3 +142,6 @@ The text filter is heuristic and may misread mixed requests or unfamiliar wordin
 The model can only supply validated facts. Customer messages use fixed templates.
 The stored evaluations include the scope guard. Separate interruption and scope tests cover additional wording.
 
+The sign is email is reviewer@example.com
+The password is Thisprojectisonetobethebestthereis
+
